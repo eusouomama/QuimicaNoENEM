@@ -868,7 +868,7 @@
 "2024","Digital","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
 "2024","Digital","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
 "2024","Digital","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2024","Digital","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
+"2024","Digital","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
 "2024","Digital","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
 "2024","Digital","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
 "2024","PPL","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
@@ -1226,8 +1226,8 @@
 "2016","PPL","Comparar energia","Ciências da Natureza – Química","Fissão nuclear vs combustão em liberação de energia (J/g)","C7","H26"
 "2016","PPL","Aplicar precipitação","Ciências da Natureza – Química","Tratamento de água: precipitação com carbonato de sódio e sulfato de alumínio","C7","H25"
 "2016","PPL","Detectar adulteração","Ciências da Natureza – Química","Combustíveis adulterados e testes laboratoriais (biodiesel na lei)","C7","H27"
-"2016","PPL","Aplicar eletroquímica","Ciências da Natureza – Química","Eletrólise do alumínio (reações no ânodo e cátodo)","C7","H25"
-"2016","PPL","Explicar estabilidade","Ciências da Natureza – Química","Estabilidade de sais de amônio formados a partir de aminas","C7","H24"
+"2016","PPL","Aplicar eletroquímica","Ciências da Natureza – Química","Eletrólise do alumínio: reações no ânodo e cátodo","C7","H25"
+"2016","PPL","Explicar estabilidade","Ciências da Natureza – Química","Propriedade que permite formação de sais de amônio estáveis a partir de aminas","C7","H24"
 "Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
 "2017","impressa","Interpretar","Ciências da Natureza – Química","Soluções (concentração, coligativas)","C7","H24"
 "2017","impressa","Aplicar","Ciências da Natureza – Química","Eletroquímica (reações, pilhas)","C7","H25"
@@ -1283,8 +1283,8 @@
 "2018","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
 "2018","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
 "2018","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2018","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2018","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","Habilidade Avaliada":"H24"
+"2018","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","Habilidade Avaliada":"H24"
+"2018","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
 "2018","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
 "2018","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
 "2018","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
@@ -1959,9 +1959,9 @@
          * Atualiza os elementos de dias, horas, minutos e segundos a cada segundo.
          */
         function startCountdown() {
-            // Defina a data do ENEM 2025 (Exemplo: 2 de Novembro de 2025 às 13:00 BRT)
-            // Certifique-se de que o fuso horário esteja correto para evitar desvios.
-            const enemDate = new Date('2025-11-02T13:00:00-03:00').getTime();
+            // Defina a data do ENEM 2025 (Exemplo: 9 de Novembro de 2025 às 13:00 BRT)
+            // As datas das provas são 9 e 16 de novembro. O contador irá até o primeiro dia.
+            const enemDate = new Date('2025-11-09T13:00:00-03:00').getTime();
 
             const updateCountdown = setInterval(() => {
                 const now = new Date().getTime(); // Tempo atual
@@ -1995,8 +1995,8 @@
                 { event: "Inscrições ENEM", date: "Maio/Junho 2025" },
                 { event: "Pagamento da Taxa de Inscrição", date: "Junho 2025" },
                 { event: "Solicitação de Isenção", date: "Abril/Maio 2025" },
-                { event: "1º Dia de Provas", date: "02 de Novembro de 2025" },
-                { event: "2º Dia de Provas", date: "09 de Novembro de 2025" },
+                { event: "1º Dia de Provas", date: "09 de Novembro de 2025" },
+                { event: "2º Dia de Provas", date: "16 de Novembro de 2025" },
                 { event: "Divulgação do Gabarito Oficial", date: "Novembro 2025" },
                 { event: "Divulgação dos Resultados", date: "Janeiro 2026" },
                 { event: "Inscrições SISU", date: "Fevereiro 2026" },
