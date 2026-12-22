@@ -5,8 +5,9 @@
       "código": [ano, aplicação, dia, cor do caderno, link da prova, link do gabarito]
    2) QUESTOES: dentro do código da prova, uma linha por questão
       [número, "assunto", "contexto", "o que cobrou", "gabarito", fronteira]
+      Códigos: "2016" = 1ª aplicação, "2016-2" = 2ª, "2016-3" = 3ª, "2020-D" = Digital, "2025-B" = Belém.
       O número é o do caderno da cor indicada em PROVAS.
-      fronteira = 1 quando a questão também pode ser lida como Física ou Biologia.
+      fronteira = "Física" ou "Biologia" quando a questão mistura Química com essa disciplina (senão, deixe sem).
       O "assunto" precisa ser um dos nomes de ASSUNTOS.
    ============================================================ */
 
@@ -48,6 +49,7 @@ const PROVAS = {
   "2021-2": [2021, "2ª aplicação", "2º dia", "azul", N("2021_PV_reaplicacao_PPL_D2_CD7"), N("2021_GB_reaplicacao_PPL_D2_CD7")],
   "2020": [2020, "1ª aplicação", "2º dia", "amarelo", N("2020_PV_impresso_D2_CD5"), N("2020_GB_impresso_D2_CD5")],
   "2020-2": [2020, "2ª aplicação", "2º dia", "amarelo", N("2020_PV_reaplicacao_PPL_D2_CD5"), N("2020_GB_reaplicacao_PPL_D2_CD5")],
+  "2020-D": [2020, "Digital", "2º dia", "amarelo", N("2020_PV_digital_D2_CD5"), N("2020_GB_digital_D2_CD5")],
   "2019": [2019, "1ª aplicação", "2º dia", "amarelo", A("provas/2019/2019_PV_impresso_D2_CD5"), A("gabaritos/2019/gabarito_2_dia_caderno_5_amarelo_aplicacao_regular")],
   "2019-2": [2019, "2ª aplicação", "2º dia", "amarelo", A("provas/2019/2019_PV_reaplicacao_PPL_D2_CD5"), A("ppl/2019/gabaritos/gabarito_2_dia_caderno_5_amarelo_2_aplicacao")],
   "2018": [2018, "1ª aplicação", "2º dia", "amarelo", A("provas/2018/2DIA_05_AMARELO_BAIXA"), A("gabaritos/2018/GAB_ENEM_2018_DIA_2_AMARELO")],
@@ -55,11 +57,13 @@ const PROVAS = {
   "2017": [2017, "1ª aplicação", "2º dia", "amarelo", A("provas/2017/2017_PV_impresso_D2_CD5"), A("gabaritos/2017/cad_5_gabarito_amarelo_12112017")],
   "2017-2": [2017, "2ª aplicação", "2º dia", "amarelo", A("ppl/2017/provas/P2_05_AMARELO"), A("ppl/2017/gabaritos/GAB_ENEM_2017_2_APL_DIA_2_Amarelo_cad_5")],
   "2016": [2016, "1ª aplicação", "1º dia", "azul", A("provas/2016/2016_PV_impresso_D1_CD1"), A("gabaritos/2016/GAB_ENEM_2016_DIA_1_01_AZUL")],
-  "2016-2": [2016, "2ª aplicação", "1º dia", "branco", A("provas/2016/2016_PV_reaplicacao_PPL_D1_CD9"), A("ppl/2016/gabarito_caderno_branco_9_2016")],
+  "2016-2": [2016, "2ª aplicação", "1º dia", "azul", A("provas/2016/P2_01_AZUL_CH_CN_2016_REG"), A("gabaritos/2016/GAB_ENEM_2016_DIA_1_01_AZUL_2")],
+  "2016-3": [2016, "3ª aplicação (PPL)", "1º dia", "branco", A("provas/2016/2016_PV_reaplicacao_PPL_D1_CD9"), A("ppl/2016/gabarito_caderno_branco_9_2016")],
   "2015": [2015, "1ª aplicação", "1º dia", "azul", A("provas/2015/2015_PV_impresso_D1_CD1"), A("gabaritos/2015/CADERNO_1_AZUL_SABADO")],
   "2015-2": [2015, "2ª aplicação", "1º dia", "branco", A("provas/2015/2015_PV_reaplicacao_PPL_D1_CD9"), A("ppl/2015/GAB_ENEM2015_2aAPLICACAO_DIA1_CADERNO_9")],
   "2014": [2014, "1ª aplicação", "1º dia", "azul", A("provas/2014/2014_PV_impresso_D1_CD1"), A("gabaritos/2014/CADERNO_1_AZUL_SABADO")],
   "2014-2": [2014, "2ª aplicação", "1º dia", "branco", A("provas/2014/2014_PPL_PV_D1_CD3"), A("provas/2014/2014_PPL_GB_D1_CD3")],
+  "2014-3": [2014, "3ª aplicação", "1º dia", "branco", A("provas/2014/2014_PV_terceira_aplicacao_D1_CD3"), A("provas/2014/2014_GB_terceira_aplicacao_D1_CD3")],
   "2013": [2013, "1ª aplicação", "1º dia", "azul", A("provas/2013/dia1_caderno1_azul"), A("gabaritos/2013/dia1_azul")],
   "2013-2": [2013, "2ª aplicação", "1º dia", "branco", A("provas/2013/2013_PV_reaplicacao_PPL_D1_CD3"), A("ppl/2013/gabarito_enem_ppl_2013_dia1_branca")],
   "2012": [2012, "1ª aplicação", "1º dia", "azul", A("provas/2012/dia1_caderno1_azul"), A("gabaritos/2012/dia1_azul")],
@@ -80,7 +84,7 @@ const QUESTOES = {
     [106, "Eletroquímica e oxirredução", "Espécies de nitrogênio no ar e no solo", "Número de oxidação", "A"],
     [107, "Soluções", "Concentração da água pura", "Conversão de densidade em mol/L", "E"],
     [108, "Ligações e interações", "Material sintético para crescimento ósseo", "Interações intermoleculares em cada região da molécula", "C"],
-    [109, "Química ambiental", "Etanol e descarbonização", "Balanço de carbono na produção do combustível", "E", 1],
+    [109, "Química ambiental", "Etanol e descarbonização", "Balanço de carbono na produção do combustível", "E", "Biologia"],
     [110, "Ligações e interações", "Purificação do biodiesel", "Polaridade e solubilidade na lavagem com água", "E"],
     [116, "Química ambiental", "Atividades poluidoras", "Contaminação do lençol freático por resíduos", "C"],
     [117, "Estequiometria", "Recuperação de cromo de efluentes", "Cálculo de massa com rendimento de 90%", "B"],
@@ -92,7 +96,7 @@ const QUESTOES = {
   "2025": [
     [96, "Separação de misturas", "Água destilada para laboratório", "Remoção de sais dissolvidos", "D"],
     [106, "Reações orgânicas", "Do borneol à cânfora", "Oxidação de álcool secundário e fórmula molecular", "C"],
-    [107, "Soluções", "Poluição térmica por usinas", "Solubilidade do oxigênio em água quente", "E", 1],
+    [107, "Soluções", "Poluição térmica por usinas", "Solubilidade do oxigênio em água quente", "E", "Biologia"],
     [108, "Ácidos, bases e sais", "Fórmulas químicas antigas", "Representação de ácidos e sais", "A"],
     [109, "Reações orgânicas", "Líquido da castanha de caju", "Descarboxilação do ácido anacárdico", "E"],
     [110, "Radioatividade", "Cobalto-60 armazenado", "Massa restante após meias-vidas", "E"],
@@ -108,7 +112,7 @@ const QUESTOES = {
   ],
   "2025-B": [
     [102, "Química ambiental", "Poluentes do ar", "Poluente primário que gera ácido", "C"],
-    [103, "Ácidos, bases e sais", "Absorção de luz e pH", "Leitura das curvas de absorbância", "B", 1],
+    [103, "Ácidos, bases e sais", "Absorção de luz e pH", "Leitura das curvas de absorbância", "B", "Física"],
     [106, "Estequiometria", "Vazamento de ácido clorídrico", "Massa de cal com 50% de excesso", "B"],
     [107, "Ácidos, bases e sais", "Quadro de Van Gogh", "Equação da troca entre sulfatos", "C"],
     [109, "Ligações e interações", "Inibidores de protease", "Interações na estrutura do composto", "B"],
@@ -125,7 +129,7 @@ const QUESTOES = {
     [95, "Radioatividade", "Exame de imagem", "Meia-vida adequada ao tempo do exame", "D"],
     [99, "Radioatividade", "Datação de granito", "Idade pelo potássio-40", "C"],
     [101, "Matéria e propriedades", "“Metal” do ferro-velho", "Liga de cobre e zinco", "B"],
-    [103, "Ácidos, bases e sais", "Escurecimento de frutas", "Efeito do suco de limão no pH", "B", 1],
+    [103, "Ácidos, bases e sais", "Escurecimento de frutas", "Efeito do suco de limão no pH", "B", "Biologia"],
     [104, "Equilíbrio químico", "Produção de tetracloreto de carbono", "Condição que aumenta o rendimento", "D"],
     [106, "Eletroquímica e oxirredução", "Pilha seca no congelador", "Solubilidade do gás e fluxo de elétrons", "A"],
     [108, "Estequiometria", "Etanol da sacarose", "Volume com rendimento de 85%", "D"],
@@ -140,7 +144,7 @@ const QUESTOES = {
     [92, "Separação de misturas", "Magnésio da água do mar", "Filtração de um sólido insolúvel", "A"],
     [94, "Equilíbrio químico", "Desmineralização dos dentes", "Deslocamento do equilíbrio pela acidez", "D"],
     [96, "Funções orgânicas", "Pesticidas naturais", "Grupo funcional comum a duas moléculas", "A"],
-    [98, "Atomística e tabela periódica", "Placas que brilham no escuro", "Transições eletrônicas", "C", 1],
+    [98, "Atomística e tabela periódica", "Placas que brilham no escuro", "Transições eletrônicas", "C", "Física"],
     [101, "Eletroquímica e oxirredução", "Grafeno e água da chuva", "Fluxo de elétrons e oxirredução", "E"],
     [108, "Estequiometria", "Reciclagem de latas de alumínio", "Massa de matéria-prima economizada", "D"],
     [111, "Estequiometria", "Biogás da suinocultura", "Conversão entre volume, massa e mol", "C"],
@@ -148,9 +152,9 @@ const QUESTOES = {
     [115, "Soluções", "Soro caseiro", "Massa de sal a partir da concentração de sódio", "D"],
     [120, "Eletroquímica e oxirredução", "Célula a combustível microbiana", "Equação global a partir das semirreações", "C"],
     [121, "Funções orgânicas", "O que é um composto orgânico", "Definição científica atual", "E"],
-    [122, "Eletroquímica e oxirredução", "Procariontes nos ciclos do N e do C", "Identificação de uma oxidação", "E", 1],
+    [122, "Eletroquímica e oxirredução", "Procariontes nos ciclos do N e do C", "Identificação de uma oxidação", "E", "Biologia"],
     [123, "Química ambiental", "Emissões de motor a gasolina", "Leitura de gráfico da razão ar/combustível", "C"],
-    [128, "Ligações e interações", "Microplásticos e poluentes apolares", "Afinidade por gordura (lipossolubilidade)", "D", 1]
+    [128, "Ligações e interações", "Microplásticos e poluentes apolares", "Afinidade por gordura (lipossolubilidade)", "D", "Biologia"]
   ],
   "2024-2": [
     [103, "Estequiometria", "Produção de titânio", "Massa de cloro em reações seguidas", "E"],
@@ -161,8 +165,8 @@ const QUESTOES = {
     [125, "Polímeros", "Reciclagem do PET", "Reação de hidrólise", "A"],
     [128, "Eletroquímica e oxirredução", "Dessalinização com bateria", "Produtos no cátodo e no ânodo", "A"],
     [129, "Eletroquímica e oxirredução", "Produção de ácido sulfúrico", "Número de oxidação do enxofre", "B"],
-    [130, "Radioatividade", "Fissão do urânio-235", "Moderador de nêutrons", "A", 1],
-    [131, "Termoquímica", "Fontes de energia", "Biomassa e processos químicos", "C", 1]
+    [130, "Radioatividade", "Fissão do urânio-235", "Moderador de nêutrons", "A", "Física"],
+    [131, "Termoquímica", "Fontes de energia", "Biomassa e processos químicos", "C", "Física"]
   ],
   "2023": [
     [94, "Ligações e interações", "Biocarvão em solos amazônicos", "Caráter iônico e eletronegatividade", "A"],
@@ -172,7 +176,7 @@ const QUESTOES = {
     [110, "Equilíbrio químico", "Alumínio em frascos de vidro", "Deslocamento por formação de espécies estáveis", "B"],
     [112, "Cadeias e isomeria", "Detergente não biodegradável", "Cadeia ramificada e cadeia linear", "E"],
     [116, "Ligações e interações", "Inseticida aldrin nos fluidos do corpo", "Polaridade e solubilidade em gordura", "E"],
-    [117, "Química ambiental", "Copo de casca de café", "Propriedades do material e redução de resíduos", "D", 1],
+    [117, "Química ambiental", "Copo de casca de café", "Propriedades do material e redução de resíduos", "D", "Biologia"],
     [118, "Matéria e propriedades", "Refrigerante comum e diet", "Densidade e massa de soluto", "A"],
     [121, "Ácidos, bases e sais", "Fármaco na forma de cloridrato", "Conversão de amina em sal mais solúvel", "C"],
     [126, "Ácidos, bases e sais", "Água dura em caldeiras", "Sais que causam incrustação", "A"],
@@ -197,7 +201,7 @@ const QUESTOES = {
   "2022": [
     [93, "Equilíbrio químico", "Penicilamina na urina", "pKa e espécie predominante em cada pH", "C"],
     [97, "Separação de misturas", "Tratamento de água", "Etapa que retira os sólidos suspensos", "B"],
-    [100, "Ácidos, bases e sais", "Chuva ácida e ciclo do nitrogênio", "Efeito do pH na forma amônia/amônio", "C", 1],
+    [100, "Ácidos, bases e sais", "Chuva ácida e ciclo do nitrogênio", "Efeito do pH na forma amônia/amônio", "C", "Biologia"],
     [102, "Funções orgânicas", "Compostos aromáticos", "Anel benzênico como unidade estrutural", "C"],
     [106, "Soluções", "Sacarose na cana-de-açúcar", "Concentração restante após deterioração", "C"],
     [109, "Cinética", "Hidrólise ácida da biomassa", "Papel do íon H⁺ como catalisador", "C"],
@@ -233,7 +237,7 @@ const QUESTOES = {
     [103, "Cadeias e isomeria", "Fototerapia da icterícia", "Tipo de isomeria entre duas estruturas", "C"],
     [106, "Eletroquímica e oxirredução", "Células a combustível para veículos", "Eletrólito, temperatura e semirreações", "C"],
     [108, "Ácidos, bases e sais", "Pesticidas em águas subterrâneas", "Grupo ácido que reage com NaOH", "C"],
-    [109, "Química ambiental", "Biocombustível de resíduos", "Biogás por digestão anaeróbia", "B", 1],
+    [109, "Química ambiental", "Biocombustível de resíduos", "Biogás por digestão anaeróbia", "B", "Biologia"],
     [113, "Estequiometria", "Etanol a partir de melaço", "Cálculo da fermentação", "C"],
     [119, "Soluções", "Controle de qualidade do analgésico", "Titulação para medir o princípio ativo", "E"],
     [124, "Eletroquímica e oxirredução", "Ciclo de reações do cobre", "Etapa em que ocorre a redução", "E"],
@@ -263,15 +267,15 @@ const QUESTOES = {
   "2020": [
     [93, "Cinética", "Nanocatalisadores", "Superfície de contato e velocidade", "D"],
     [95, "Equilíbrio químico", "Indicador de umidade com cobalto", "Deslocamento por aquecimento", "D"],
-    [99, "Radioatividade", "Bomba atômica", "Fissão nuclear do urânio", "A", 1],
+    [99, "Radioatividade", "Bomba atômica", "Fissão nuclear do urânio", "A", "Física"],
     [103, "Ligações e interações", "Extração de óleos vegetais", "Polaridade do solvente", "D"],
     [104, "Ácidos, bases e sais", "Aumento do CO₂ no ambiente", "Acidificação da água", "A"],
     [107, "Funções orgânicas", "Essências de rosas", "Aldeído insaturado e hidroxila", "A"],
     [111, "Química ambiental", "Fogos de artifício", "Metais pesados e gases tóxicos no ar", "D"],
-    [113, "Matéria e propriedades", "Autenticidade de moedas de cobre", "Densidade por deslocamento de água", "D", 1],
+    [113, "Matéria e propriedades", "Autenticidade de moedas de cobre", "Densidade por deslocamento de água", "D", "Física"],
     [116, "Estequiometria", "Carro a etanol e carro elétrico", "Massa de etanol equivalente ao CO₂", "A"],
     [119, "Separação de misturas", "Resíduo com acetato de etila", "Líquidos imiscíveis e densidade", "E"],
-    [120, "Ligações e interações", "Derramamento de petróleo", "Hidrofobia e baixa densidade", "D", 1],
+    [120, "Ligações e interações", "Derramamento de petróleo", "Hidrofobia e baixa densidade", "D", "Biologia"],
     [123, "Polímeros", "Queima do PVC", "Gás liberado na decomposição", "E"],
     [126, "Polímeros", "Polímeros biodegradáveis", "Degradação após o descarte", "D"],
     [128, "Cinética", "Hidrólise da sacarose", "Concentração após meias-vidas", "B"],
@@ -305,9 +309,25 @@ const QUESTOES = {
     [116, "Atomística e tabela periódica", "Teste de chama", "Transição eletrônica e emissão de luz", "D"],
     [119, "Ligações e interações", "Difluoreto de xenônio", "Estrutura de Lewis e regra do octeto", "C"],
     [123, "Eletroquímica e oxirredução", "Biochip para diabetes", "Reconhecimento da oxirredução", "C"],
-    [125, "Termoquímica", "Glicose no exercício intenso", "Lei de Hess com entalpias de combustão", "A", 1],
+    [125, "Termoquímica", "Glicose no exercício intenso", "Lei de Hess com entalpias de combustão", "A", "Biologia"],
     [127, "Polímeros", "Reciclagem química do PET", "Transesterificação", "B"],
     [133, "Soluções", "Acidez de polpas de frutas", "Titulação de ácido triprótico", "C"]
+  ],
+  "2020-D": [
+    [95, "Eletroquímica e oxirredução", "Vitamina C e absorção de ferro", "Reconhecer a oxirredução", "C"],
+    [102, "Estequiometria", "Emissão de CO₂ dos carros", "Combustão do octano por quilômetro", "E"],
+    [105, "Matéria e propriedades", "Pureza do óxido de silício", "Gráfico de aquecimento de substância pura", "D"],
+    [106, "Química ambiental", "Rotação de culturas", "Fixação do nitrogênio: N₂ em NH₃", "A", "Biologia"],
+    [110, "Separação de misturas", "Reciclagem de pilhas", "Separação do aço com eletroímã", "B"],
+    [119, "Eletroquímica e oxirredução", "Limpeza de objetos de prata", "Alumínio como agente redutor", "D"],
+    [121, "Eletroquímica e oxirredução", "Pilha recarregável de níquel e cádmio", "Tensão mínima para a recarga", "B"],
+    [123, "Ácidos, bases e sais", "Leite adulterado com soda cáustica", "Cor do indicador em meio básico", "C"],
+    [124, "Polímeros", "Reciclagem de plásticos", "Etapas químicas: hidrólise e pirólise", "A"],
+    [125, "Ácidos, bases e sais", "Acidez do refrigerante", "Estrutura da substância ácida", "D"],
+    [127, "Ácidos, bases e sais", "Correção de solo básico", "Sal de caráter ácido", "B"],
+    [128, "Eletroquímica e oxirredução", "Detecção de sangue por peritos", "Oxidação do indicador pelo O₂", "D"],
+    [132, "Atomística e tabela periódica", "Raios catódicos", "Partículas que formam o feixe", "D"],
+    [135, "Cadeias e isomeria", "Feromônio de inseto", "Estrutura do tautômero", "C"]
   ],
   "2019-2": [
     [93, "Ligações e interações", "Nanopartículas de sílica", "Ligação de hidrogênio com a bactéria", "A"],
@@ -335,13 +355,13 @@ const QUESTOES = {
     [99, "Cadeias e isomeria", "Nanodispositivos ativados por luz", "Isomerização de ligação dupla", "B"],
     [100, "Termoquímica", "Carro flex", "Volume de etanol pela energia de combustão", "D"],
     [101, "Cadeias e isomeria", "Sinais químicos das abelhas", "Isômeros com fórmulas estruturais diferentes", "A"],
-    [104, "Estequiometria", "Haber e o nitrogênio fixado", "Causa do desequilíbrio do nitrogênio no solo", "D", 1],
+    [104, "Estequiometria", "Haber e o nitrogênio fixado", "Causa do desequilíbrio do nitrogênio no solo", "D", "Biologia"],
     [108, "Termoquímica", "Oxidação da glicose", "Energia aproveitada por grama", "A"],
     [111, "Reações orgânicas", "Hidroxilamina", "Reatividade na substituição", "D"],
     [113, "Eletroquímica e oxirredução", "Células solares com corante", "Regeneração por oxirredução", "B"],
     [116, "Cinética", "Pigmento vermilion", "Papel do íon cloreto como catalisador", "C"],
     [119, "Atomística e tabela periódica", "Nióbio e tântalo", "Semelhança dentro do grupo da tabela", "C"],
-    [122, "Matéria e propriedades", "Dilatação dos sólidos", "Energia potencial entre os átomos", "B", 1],
+    [122, "Matéria e propriedades", "Dilatação dos sólidos", "Energia potencial entre os átomos", "B", "Física"],
     [125, "Eletroquímica e oxirredução", "Pilha de Bagdá", "Componente que atua como cátodo", "D"],
     [127, "Matéria e propriedades", "Densímetro e álcool combustível", "Posição conforme a densidade", "D"],
     [129, "Ligações e interações", "Tensoativos", "Estrutura de um tensoativo não biodegradável", "B"],
@@ -360,7 +380,7 @@ const QUESTOES = {
     [113, "Soluções", "Gelo com sal", "Mudança na temperatura de fusão", "E"],
     [114, "Separação de misturas", "Secagem da argila", "Porcentagem de sílica após secar", "B"],
     [116, "Estequiometria", "Limpeza da prata", "Massa de prata regenerada", "D"],
-    [118, "Radioatividade", "Decaimento do tório", "Partícula emitida", "A", 1],
+    [118, "Radioatividade", "Decaimento do tório", "Partícula emitida", "A", "Física"],
     [119, "Reações orgânicas", "Etanol do bagaço da cana", "Etapa da fermentação", "D"],
     [120, "Cadeias e isomeria", "Gordura trans", "Isomerização na hidrogenação", "E"],
     [124, "Termoquímica", "Diluição do ácido sulfúrico", "Calor liberado no processo", "A"],
@@ -417,9 +437,27 @@ const QUESTOES = {
     [78, "Ácidos, bases e sais", "Gases da queima de pneus", "Substância básica mais eficiente", "D"],
     [81, "Ligações e interações", "Lipofilia de fármacos", "Comparação pela estrutura", "D"],
     [85, "Ligações e interações", "Tensoativo na superfície da água", "Organização das moléculas", "C"],
-    [89, "Ligações e interações", "Solventes no micro-ondas", "Aquecimento de solvente apolar", "E", 1]
+    [89, "Ligações e interações", "Solventes no micro-ondas", "Aquecimento de solvente apolar", "E", "Física"]
   ],
   "2016-2": [
+    [46, "Soluções", "Metais em água de rio", "Efeito da precipitação no resultado da análise", "A"],
+    [49, "Matéria e propriedades", "Etanol e queima da palha da cana", "Reconhecer a transformação química", "C"],
+    [56, "Soluções", "Soro fisiológico", "Massa de NaCl pela porcentagem e pela densidade", "C"],
+    [59, "Polímeros", "Sacolas biodegradáveis", "Característica que permite a degradação", "D"],
+    [63, "Ácidos, bases e sais", "Rio ácido recuperado", "Neutralização pelo efluente básico", "D"],
+    [65, "Eletroquímica e oxirredução", "Ferrugem em ferramentas", "Como impedir a corrosão", "C"],
+    [66, "Reações orgânicas", "Membranas de seres extremófilos", "Hidrólise de ésteres em meio ácido", "A"],
+    [71, "Separação de misturas", "Remoção de arsênio da água", "Filtração depois da precipitação", "B"],
+    [75, "Eletroquímica e oxirredução", "Obtenção do alumínio", "Redução no cátodo e fluxo de elétrons", "E"],
+    [77, "Química ambiental", "Biodegradação do petróleo", "Nutrientes que faltam aos microrganismos", "A", "Biologia"],
+    [78, "Soluções", "Antiumectante no sal de cozinha", "Turbidez causada pela substância insolúvel", "C"],
+    [80, "Química ambiental", "Destino do lixo", "Vantagem da compostagem", "A"],
+    [82, "Atomística e tabela periódica", "Estrôncio-90 em animais marinhos", "Semelhança química com o cálcio", "B"],
+    [85, "Separação de misturas", "Purificação da bauxita", "Função da dissolução em NaOH e da precipitação", "B"],
+    [87, "Radioatividade", "Lixo nuclear", "Risco da radiação emitida", "E"],
+    [90, "Ligações e interações", "Detergente no piso", "Redução da tensão superficial da água", "B"]
+  ],
+  "2016-3": [
     [47, "Matéria e propriedades", "Combustíveis a 25 °C", "Estado físico por fusão e ebulição", "B"],
     [49, "Matéria e propriedades", "Óleo de Franklin no lago", "Ordem de grandeza da molécula", "D"],
     [51, "Ligações e interações", "Álcool na gasolina", "Separação com solução salina", "B"],
@@ -437,11 +475,11 @@ const QUESTOES = {
     [88, "Matéria e propriedades", "Óleo de cozinha no esgoto", "Densidade menor que a da água", "C"]
   ],
   "2015": [
-    [50, "Atomística e tabela periódica", "Filtro solar", "Absorção na faixa do UV-B", "B", 1],
+    [50, "Atomística e tabela periódica", "Filtro solar", "Absorção na faixa do UV-B", "B", "Física"],
     [51, "Separação de misturas", "Retirada de petróleo da água", "Dois métodos de separação em sequência", "C"],
     [52, "Matéria e propriedades", "Soda cáustica exposta ao ar", "Absorção de umidade", "A"],
     [55, "Soluções", "Hidroponia", "Volume de solução para ajustar o nitrato", "B"],
-    [57, "Termoquímica", "Nitrogênio líquido como bateria", "Energia guardada na liquefação", "C", 1],
+    [57, "Termoquímica", "Nitrogênio líquido como bateria", "Energia guardada na liquefação", "C", "Física"],
     [58, "Eletroquímica e oxirredução", "Lata de conserva amassada", "Rompimento da camada de estanho e corrosão", "B"],
     [59, "Funções orgânicas", "Feromônios de insetos", "Funções orgânicas das duas moléculas", "A"],
     [60, "Reações orgânicas", "Oxidação de alceno", "Produtos da reação com KMnO₄", "A"],
@@ -487,7 +525,7 @@ const QUESTOES = {
     [83, "Soluções", "Resíduos de naftaleno", "Comparação de concentrações com o limite legal", "B"],
     [86, "Ácidos, bases e sais", "Vinagre contra mau cheiro", "Neutralização de composto básico", "E"],
     [88, "Estequiometria", "Gesso a partir de SO₂", "Massa obtida com rendimento de 90%", "C"],
-    [90, "Matéria e propriedades", "Lentes fotocromáticas", "Escolha da amostra pela leitura da tabela", "C", 1]
+    [90, "Matéria e propriedades", "Lentes fotocromáticas", "Escolha da amostra pela leitura da tabela", "C", "Física"]
   ],
   "2014-2": [
     [54, "Eletroquímica e oxirredução", "Bafômetro eletroquímico", "Reagentes e produtos da reação global", "E"],
@@ -521,6 +559,25 @@ const QUESTOES = {
     [81, "Separação de misturas", "Sulfato de alumínio na água", "Retirada das impurezas aderidas", "A"],
     [86, "Ligações e interações", "Fraldas com poliacrilato", "Interações entre o polímero e a água", "E"],
     [90, "Cadeias e isomeria", "Nanoputians", "Identificação de carbono quaternário", "A"]
+  ],
+  "2014-3": [
+    [48, "Polímeros", "Identificação de um plástico", "Polímero formado por diamina e diácido", "B"],
+    [51, "Ácidos, bases e sais", "Correção da acidez do solo", "Óxido que forma base pouco solúvel", "D"],
+    [52, "Ligações e interações", "Regra do octeto", "Molécula com octeto expandido", "C"],
+    [53, "Ligações e interações", "Propriedades de cinco substâncias", "Reconhecer o composto iônico NaCl", "B"],
+    [54, "Química ambiental", "Ciclo da água e poluentes", "Chuva ácida", "A"],
+    [55, "Funções orgânicas", "Vanilina da baunilha", "Aldeído, éter e fenol", "A"],
+    [56, "Reações orgânicas", "Combustível a partir da sacarose", "Fermentação que forma etanol", "A"],
+    [62, "Equilíbrio químico", "Cianeto de sódio no rio", "Hidrólise do íon cianeto", "B"],
+    [66, "Funções orgânicas", "Neurotransmissores do amor", "Função amina", "C"],
+    [68, "Separação de misturas", "Tratamento de água", "Etapas que são processos químicos", "C"],
+    [73, "Matéria e propriedades", "Tubos do aquecedor solar", "Metal que substitui o cobre pela condutividade", "A", "Física"],
+    [80, "Química ambiental", "Hidrogênio como combustível", "Redução da emissão de gases do efeito estufa", "D"],
+    [86, "Separação de misturas", "Água dura com dolomita", "Decantação do precipitado", "A"],
+    [87, "Ácidos, bases e sais", "Embalagens com antocianinas", "Mudança de cor com o pH", "D"],
+    [88, "Química ambiental", "Biocombustíveis e CO₂", "Balanço de carbono na atmosfera", "E"],
+    [89, "Cinética", "Efluentes da indústria têxtil", "Catálise na degradação de contaminantes", "D"],
+    [90, "Separação de misturas", "Produção de etanol", "Destilação da mistura homogênea", "B"]
   ],
   "2013-2": [
     [49, "Ácidos, bases e sais", "Balão com vinagre e bicarbonato", "Equação da reação que libera CO₂", "A"],
@@ -556,7 +613,7 @@ const QUESTOES = {
     [53, "Soluções", "Cafeína nas bebidas", "Menor teor por volume", "C"],
     [59, "Gases", "Reciclagem do PET", "Volume de hidrogênio liberado", "C"],
     [61, "Ácidos, bases e sais", "Correção do solo", "Sal de caráter básico", "B"],
-    [65, "Radioatividade", "Usinas termonucleares", "Destino do lixo nuclear", "C", 1],
+    [65, "Radioatividade", "Usinas termonucleares", "Destino do lixo nuclear", "C", "Física"],
     [74, "Ligações e interações", "Fosfatidilserina e cálcio", "Ligação iônica com grupos aniônicos", "C"],
     [75, "Reações orgânicas", "Produção de biodiesel", "Reação indesejada causada pela água", "E"],
     [79, "Estequiometria", "Ímã de grafite", "Massa de CO₂ a partir do CuO", "A"],
@@ -582,7 +639,7 @@ const QUESTOES = {
     [57, "Reações orgânicas", "Produção de biodiesel", "Etapa da transesterificação", "A"],
     [69, "Radioatividade", "Iodo-131 em diagnósticos", "Características do decaimento", "E"],
     [73, "Eletroquímica e oxirredução", "Fabricação do PVC", "Cloro obtido por eletrólise", "B"],
-    [76, "Radioatividade", "Usinas nucleares", "Vantagens e limites dessa fonte", "E", 1],
+    [76, "Radioatividade", "Usinas nucleares", "Vantagens e limites dessa fonte", "E", "Física"],
     [78, "Estequiometria", "Minérios de ferro", "Pureza e consumo de carvão", "C"],
     [79, "Reações orgânicas", "Queima de petróleo no mar", "Fuligem e combustão incompleta", "B"],
     [81, "Ligações e interações", "Estruturas metal-orgânicas", "Área de superfície e captura de CO₂", "D"]
