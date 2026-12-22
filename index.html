@@ -1,2040 +1,238 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infográfico: Análise da Química no ENEM</title>
-    <!-- Inclui o Tailwind CSS para estilos utilitários e responsivos -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inclui o Chart.js para a criação de gráficos interativos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Pré-carrega as fontes Inter do Google Fonts para uma melhor experiência de carregamento -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Define a fonte "Inter" como padrão para o corpo do documento -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        /* Define a família da fonte para todo o corpo do documento */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Estilos base para contêineres de gráfico, garantindo responsividade e uma altura inicial razoável */
-        .chart-container {
-            position: relative;
-            width: 100%;
-            max-width: 600px; /* Limite máximo para gráficos em larguras maiores */
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px; /* Altura padrão para gráficos */
-            min-height: 200px; /* Altura mínima para evitar que os gráficos fiquem muito pequenos */
-            max-height: 40vh; /* Limite a altura do gráfico para telas muito altas, para melhor usabilidade móvel */
-        }
-        /* Ajustes específicos para contêineres de gráfico em telas maiores (desktop) */
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 450px; /* Altura maior para gráficos em desktop */
-                max-height: 450px; /* Limite máximo para desktop */
-            }
-        }
-        /* Estilos para o conteúdo do acordeão, com transição para max-height para um efeito suave */
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out; /* Adiciona transição para padding */
-            padding-top: 0;
-            padding-bottom: 0;
-        }
-        /* Quando o acordeão está ativo, expande o max-height e ajusta o padding */
-        .accordion-content.active {
-            /* max-height será definido via JS para 'fit-content' ou scrollHeight */
-            padding-top: 1rem; /* Restaura o padding para mostrar o conteúdo */
-            padding-bottom: 1rem;
-        }
-        /* Estilos para o botão de alternância do acordeão */
-        .toggle-button {
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        /* Estilos para o ícone de alternância do acordeão, com rotação suave */
-        .toggle-icon {
-            transition: transform 0.3s ease-out;
-        }
-        /* Rotação do ícone quando o acordeão está ativo */
-        .toggle-icon.active {
-            transform: rotate(90deg);
-        }
-        /* Estilos para imagens de questões, garantindo que sejam responsivas e bem apresentadas */
-        .question-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 0.5rem; /* Bordas arredondadas */
-            margin-top: 1rem; /* Margem superior */
-            margin-bottom: 1rem; /* Margem inferior */
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Sombra */
-        }
-        /* Esconde elementos visualmente, mas mantém acessível para leitores de tela */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border-width: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química no ENEM</title>
+<meta name="claude:search" content="Site de estudo com a análise das questões de Química do ENEM por assunto e por ano, busca de questões com gabarito oficial e links das provas do Inep. Visual creme, azul-marinho e coral.">
+<meta name="description" content="O que cai de Química no ENEM: questões reais de 2009 a 2026, das duas aplicações, por assunto e ano, com gabarito e links das provas do Inep. Por Professor Mamá.">
+<meta property="og:title" content="Química no ENEM | Professor Mamá">
+<meta property="og:description" content="Questões reais por assunto e ano, com gabarito oficial.">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--creme:#FBF5EA;--papel:#FFFDF8;--navy:#0C3E54;--fundo:#082F41;--coral:#F05656;--coral-txt:#C32F35;--rosa:#E3CCCE;--tinta:#17313D;--suave:#4E6570;--linha:#DDD3C4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--creme);color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan",Figtree,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;color:var(--navy)}
+p{margin:0}a{color:inherit}
+.w{max-width:1140px;margin:auto;padding-inline:18px}
+section{padding-block:clamp(52px,8vw,92px)}
+.intro{max-width:62ch;margin-top:12px;color:var(--suave)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-
-    <div class="container mx-auto p-4 md:p-8">
-
-        <header class="text-center mb-12">
-            <!-- Seção do logo da marca e links de redes sociais -->
-            <div class="mb-6 flex flex-col items-center space-y-4">
-                <!-- Logo principal da marca - Atualizado com o link do GitHub e estilos para melhor integração -->
-                <img src="https://raw.githubusercontent.com/eusouomama/QuimicaNoENEM/9487fedb5d5ac8a30e2bfcbcbb2da708a56771f5/assets/images/Logo%201.png" 
-                     alt="Sua Marca" 
-                     class="max-w-full h-auto mx-auto shadow-lg object-contain rounded-lg border border-gray-200" 
-                     style="box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 200px;"
-                     onerror="this.onerror=null;this.src='https://placehold.co/150x96/cccccc/000000?text=Logo+Não+Carregado';">
-                <!-- Links para redes sociais -->
-                <div class="flex flex-col sm:flex-row sm:space-x-4 items-center space-y-2 sm:space-y-0">
-                    <a href="https://www.instagram.com/eusouomama/?next=/" target="_blank" class="flex items-center text-[#6A4A3C] hover:text-[#CC333F] transition duration-300">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Instagram_logo_2016.svg/1200px-Instagram_logo_2016.svg.png" alt="Logo Instagram" class="h-6 w-6 mr-2 rounded-full" onerror="this.onerror=null;this.src='https://placehold.co/24x24/E1306C/FFFFFF/png?text=IG';">
-                        <span class="font-semibold">@eusouomama</span>
-                    </a>
-                    <a href="https://www.youtube.com/@eusouomama" target="_blank" class="flex items-center text-[#6A4A3C] hover:text-[#CC333F] transition duration-300">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/1280px-YouTube_full-color_icon_%282017%29.svg.png" alt="Logo YouTube" class="h-6 w-6 mr-2 rounded-full" onerror="this.onerror=null;this.src='https://placehold.co/24x24/FF0000/FFFFFF/png?text=YT';">
-                        <span class="font-semibold">Química do Mamá</span>
-                    </a>
-                </div>
-            </div>
-            <!-- Título principal e subtítulo do infográfico -->
-            <h1 class="text-4xl md:text-6xl font-black text-[#CC333F] uppercase tracking-wider">Química no ENEM: Seu Roteiro de Estudos</h1>
-            <p class="text-lg md:text-xl text-[#6A4A3C] mt-2">Uma análise aprofundada de conteúdos, habilidades e oportunidades de ingresso em Medicina.</p>
-        </header>
-
-        <main class="space-y-10">
-            
-            <!-- Seção do Relógio de Contagem Regressiva para o ENEM -->
-            <section class="bg-gradient-to-r from-[#00A0B0] to-[#CC333F] text-white rounded-lg shadow-xl p-6 mb-8 mt-6">
-                <h2 class="text-3xl font-bold mb-4 text-center">Contagem Regressiva para o ENEM 2025!</h2>
-                <div id="countdown" class="flex justify-center items-center space-x-1 md:space-x-8 text-center">
-                    <div>
-                        <span id="days" class="block text-3xl md:text-6xl font-black">00</span>
-                        <span class="block text-sm md:text-base font-semibold">Dias</span>
-                    </div>
-                    <div class="text-2xl md:text-5xl font-black">:</div>
-                    <div>
-                        <span id="hours" class="block text-3xl md:text-6xl font-black">00</span>
-                        <span class="block text-sm md:text-base font-semibold">Horas</span>
-                    </div>
-                    <div class="text-2xl md:text-5xl font-black">:</div>
-                    <div>
-                        <span id="minutes" class="block text-3xl md:text-6xl font-black">00</span>
-                        <span class="block text-sm md:text-base font-semibold">Minutos</span>
-                    </div>
-                    <div class="2xl md:text-5xl font-black">:</div>
-                    <div>
-                        <span id="seconds" class="block text-3xl md:text-6xl font-black">00</span>
-                        <span class="block text-sm md:text-base font-semibold">Segundos</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Seção de Datas Importantes do ENEM -->
-            <section class="bg-white rounded-lg shadow-lg p-6 mb-8 text-center">
-                <h3 class="text-2xl font-bold text-[#6A4A3C] mb-4">Datas Importantes do ENEM 2025</h3>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm text-sm">
-                        <thead>
-                            <tr class="bg-gray-100 border-b">
-                                <th class="py-2 px-4 text-left text-gray-600 font-semibold">Evento</th>
-                                <th class="py-2 px-4 text-left text-gray-600 font-semibold">Período/Data</th>
-                            </tr>
-                        </thead>
-                        <tbody id="important-dates-table-body">
-                            <!-- As datas serão preenchidas dinamicamente via JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-                <p class="text-xs text-gray-500 mt-4">As datas são estimativas e podem ser alteradas pelo INEP. Consulte o edital oficial.</p>
-            </section>
-            <!-- Fim da seção de Datas Importantes -->
-
-            <!-- Seção de Pilar Consistente na Prova -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-2">Um Pilar Consistente na Prova</h2>
-                <p class="text-lg text-gray-600 mb-4">A disciplina de Química mantém uma presença marcante e previsível na prova de Ciências da Natureza.</p>
-                <div class="flex justify-center items-center">
-                    <div class="text-8xl font-black text-[#EB6841]">~15</div>
-                    <div class="text-2xl font-bold text-left ml-4 text-[#6A4A3C]">
-                        Questões<br>por edição
-                    </div>
-                </div>
-                <p class="mt-4 text-sm text-gray-500">Isso representa aproximadamente 1/3 da prova de Ciências da Natureza, destacando a importância estratégica de um preparo focado.</p>
-            </section>
-
-            <!-- Seção de Gráficos de Distribuição por Área e Foco Cognitivo -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
-                    <h3 class="text-xl font-bold text-center text-[#00A0B0] mb-4">O Panorama Geral: Distribuição por Área</h3>
-                    <p class="text-center text-gray-600 mb-4 text-sm">A prova do ENEM concentra-se em três grandes pilares da Química, que juntos, somam quase 80% de todas as questões. O foco está nos fundamentos, nas transformações de energia e nos compostos do cotidiano.</p>
-                    <div class="chart-container flex-grow">
-                        <canvas id="areasChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
-                    <h3 class="text-xl font-bold text-center text-[#00A0B0] mb-4">A Filosofia do Exame: Foco Cognitivo</h3>
-                    <p class="text-center text-gray-600 mb-4 text-sm">O ENEM não testa apenas o que você sabe, mas como você aplica o conhecimento. A grande maioria das questões exige a aplicação de conceitos para interpretar fenômenos e solucionar problemas práticos.</p>
-                    <div class="chart-container flex-grow">
-                        <canvas id="cognitiveChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Seção de Temas Mais Recorrentes -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
-                <h3 class="text-2xl font-bold text-center text-[#00A0B0] mb-2">Mergulho Profundo: Os Temas Mais Recorrentes</h3>
-                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Uma análise detalhada revela um padrão claro nos tópicos mais cobrados ao longo dos anos (2011-2024). Dominar esses temas é um passo fundamental para um bom desempenho na prova. A seguir, os temas mais frequentes:</p>
-                <ul class="list-disc list-inside text-left text-gray-700 mx-auto max-w-prose mb-6">
-                    <li>Funções Orgânicas: Com 38 questões, é um dos temas mais dominantes.</li>
-                    <li>Reações Orgânicas: Presente em 30 questões, fundamental para entender transformações.</li>
-                    <li>Cinética Química: Cobrada em 26 questões, essencial para processos e velocidade de reação.</li>
-                    <li>Eletroquímica (Pilhas): Apareceu em 22 questões, focando em geração de energia.</li>
-                    <li>Separação de Misturas: Também com 20 questões, demonstra a importância da Química no cotidiano.</li>
-                    <li>Concentração de Soluções: Com 19 questões, mostra a relevância da quantificação.</li>
-                    <li>Química Ambiental: Com 18 questões, aborda sustentabilidade e impactos.</li>
-                    <li>Termoquímica: Presente em 16 questões, essencial para processos energéticos.</li>
-                    <li>Estrutura Atômica: Com 15 questões, base para o entendimento da matéria.</li>
-                    <li>Ligações Químicas: Com 14 questões, fundamental para a formação de compostos.</li>
-                </ul>
-                <div class="w-full max-w-4xl mx-auto h-[500px] md:h-[600px] relative">
-                    <canvas id="topicsChart"></canvas>
-                </div>
-            </section>
-            
-            <!-- Seção de Coerência e Previsibilidade do Exame -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">Coerência e Previsibilidade do Exame</h2>
-                <p class="text-lg text-gray-600 mb-4">A disciplina de Química mantém uma presença marcante e previsível na prova de Ciências da Natureza.</p>
-                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
-                    <div class="flex flex-col items-center">
-                        <span class="text-6xl font-black text-[#EB6841]">~15</span>
-                        <p class="text-xl font-bold text-[#6A4A3C]">Questões<br>por edição
-                    </div>
-                    <div class="text-4xl font-bold text-[#00A0B0] transform md:rotate-0 rotate-90">↔</div>
-                    <div class="flex flex-col items-center">
-                        <span class="text-6xl font-black text-[#EDC951]">Idêntica</span>
-                        <p class="text-xl font-bold text-[#6A4A3C]">Matriz de Referência</p>
-                        <p class="text-sm text-gray-500">Conteúdo, estrutura e filosofia pedagógica equivalentes entre Impresso, PPL e Digital.</p>
-                    </div>
-                </div>
-                <p class="mt-6 text-base text-gray-700">Essa estabilidade permite um planejamento de estudos mais eficiente, focando nos pilares e na abordagem do exame sem surpresas quanto ao formato.</p>
-            </section>
-
-            <!-- Seção de Interdisciplinaridade e Contextualização -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">Interdisciplinaridade e Contextualização</h2>
-                <p class="text-lg text-gray-600 mb-6">A Química no ENEM vai além da teoria, conectando-se com outras disciplinas e situações do cotidiano, valorizando a aplicação do conhecimento em contextos reais.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                    <div class="flex flex-col items-center text-left p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
-                        <p class="text-5xl mb-4 text-[#EB6841]">🌎</p>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Química Ambiental e Sustentabilidade</h4>
-                        <p class="text-sm text-gray-500 mt-2">Temas como <span class="font-semibold">poluição da água (15 questões)</span> e <span class="font-semibold">controle de poluição (17 questões)</span> frequentemente exigem a compreensão de fenômenos globais e soluções sustentáveis, muitas vezes ligando-se à <span class="font-bold">Biologia</span> (ciclos biogeoquímicos) e <span class="font-bold">Geografia</span> (impactos regionais).</p>
-                    </div>
-                    <div class="flex flex-col items-center text-left p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
-                        <p class="text-5xl mb-4 text-[#CC333F]">⚡</p>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Físico-Química, Energia e Tecnologia</h4>
-                        <p class="text-sm text-gray-500 mt-2">A <span class="font-semibold">Termoquímica (13 questões)</span> é abordada em contextos de combustão de veículos e processos energéticos em seres vivos, conectando-se à <span class="font-bold">Física</span> (transformações de energia) e à <span class="font-bold">Tecnologia</span> (desenvolvimento de novas fontes). Questões sobre <span class="font-semibold">Eletroquímica</span> frequentemente exploram o funcionamento de pilhas e baterias em dispositivos eletrônicos ou carros elétricos.</p>
-                    </div>
-                    <div class="flex flex-col items-center text-left p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200 col-span-1 md:col-span-2">
-                        <p class="text-5xl mb-4 text-[#EDC951]">🧪</p>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Química Orgânica, Saúde e Cotidiano</h4>
-                        <p class="text-sm text-gray-500 mt-2">A Química Orgânica, com <span class="font-semibold">Funções Orgânicas (38 questões)</span> e <span class="font-semibold">Reações Orgânicas (30 questões)</span>, frequentemente aparece em cenários de <span class="font-bold">saúde</span> (medicamentos, alimentos) e <span class="font-bold">cotidiano</span> (polímeros, cosméticos), exigindo a compreensão da estrutura e das transformações das moléculas que nos cercam.</p>
-                    </div>
-                </div>
-                <p class="mt-6 text-base text-gray-700">Essa abordagem integrada reflete a importância de ver a Química como uma ciência viva e atuante na compreensão do mundo ao redor, preparando o estudante para analisar problemas complexos e relevantes em diversas áreas.</p>
-            </section>
-
-            <!-- Seção de Alinhamento com a BNCC: Competências Avaliadas -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
-                <h3 class="text-2xl font-bold text-[#00A0B0] mb-2">Alinhamento com a BNCC: Competências Avaliadas</h3>
-                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">As questões são formuladas para avaliar competências específicas da Base Nacional Comum Curricular, priorizando a capacidade de análise crítica e resolução de problemas em contextos reais.</p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                    <div class="flex flex-col items-center">
-                        <div class="text-6xl font-black text-[#CC333F]">56%</div>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Competência 3</h4>
-                        <p class="text-sm text-gray-500">Analisar e resolver situações-problema, avaliando aplicações do conhecimento científico e tecnológico.</p>
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <div class="text-6xl font-black text-[#EB6841]">34%</div>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Competência 1</h4>
-                        <p class="text-sm text-gray-500">Analisar fenômenos naturais e processos tecnológicos, com base nas interações e relações entre matéria e energia.</p>
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <div class="text-6xl font-black text-[#EDC951]">10%</div>
-                        <h4 class="font-bold text-lg mt-2 text-[#6A4A3C]">Competência 2</h4>
-                        <p class="text-sm text-gray-500">Interpretar a dinâmica da vida, da Terra e do Cosmos, relacionando fenômenos e processos químicos.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Seção de Habilidades Essenciais para o ENEM (Acordeão) -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">Habilidades Essenciais para o ENEM</h2>
-                <p class="text-lg text-gray-600 mb-6">A prova de Química no ENEM foca em habilidades específicas, que são cruciais para a aplicação do conhecimento e a resolução de problemas complexos. Dominar estas habilidades é tão importante quanto o conteúdo teórico.</p>
-                <div class="grid grid-cols-1 gap-4 text-left">
-                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
-                        <div class="toggle-button" data-target="skill1-content" role="button" aria-expanded="false" aria-controls="skill1-content">
-                            <h4 class="font-bold text-lg text-[#6A4A3C]">EM13CNT307 <span class="text-xs font-normal text-gray-500 ml-2"> (Clique para expandir)</span></h4>
-                            <span class="toggle-icon text-2xl text-[#00A0B0]">▶</span>
-                        </div>
-                        <div id="skill1-content" class="accordion-content hidden">
-                            <p class="text-sm text-gray-700 mt-2">Esta habilidade exige que o estudante seja capaz de <span class="font-semibold">avaliar materiais, tecnologias, processos e sistemas</span> não apenas por suas propriedades e aplicações técnicas, mas também considerando seu <span class="font-semibold">impacto socioambiental</span>. Isso inclui analisar o ciclo de vida de produtos, a eficiência energética de processos e a sustentabilidade de novas tecnologias. Questões relacionadas a esta habilidade podem pedir que você compare a pegada de carbono de diferentes combustíveis ou avalie a segurança de um novo material sintético, por exemplo.</p>
-                            <p class="text-xs text-gray-500 mt-2">Frequência: Alta</p>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
-                        <div class="toggle-button" data-target="skill2-content" role="button" aria-expanded="false" aria-controls="skill2-content">
-                            <h4 class="font-bold text-lg text-[#6A4A3C]">EM13CNT104 <span class="text-xs font-normal text-gray-500 ml-2"> (Clique para expandir)</span></h4>
-                            <span class="toggle-icon text-2xl text-[#00A0B0]">▶</span>
-                        </div>
-                        <div id="skill2-content" class="accordion-content hidden">
-                            <p class="text-sm text-gray-700 mt-2">Focada na avaliação dos <span class="font-semibold">impactos socioambientais</span> de materiais e tecnologias. Aqui, o aluno precisa identificar os prejuízos à saúde e ao meio ambiente resultantes da produção, uso e descarte de produtos químicos e tecnológicos, e propor soluções ou ações mais sustentáveis. Exemplos de questões incluem a análise da poluição da água por resíduos industriais ou a discussão sobre alternativas menos tóxicas em produtos de limpeza.</p>
-                            <p class="text-xs text-gray-500 mt-2">Frequência: Média-Alta</p>
-                        </div>
-                    </div>
-                    <div class="p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200">
-                        <div class="toggle-button" data-target="skill3-content" role="button" aria-expanded="false" aria-controls="skill3-content">
-                            <h4 class="font-bold text-lg text-[#6A4A3C]">EM13CNT301 <span class="text-xs font-normal text-gray-500 ml-2"> (Clique para expandir)</span></h4>
-                            <span class="toggle-icon text-2xl text-[#00A0B0]">▶</span>
-                        </div>
-                        <div id="skill3-content" class="accordion-content hidden">
-                            <p class="text-sm text-gray-700 mt-2">Esta habilidade envolve a capacidade de <span class="font-semibold">raciocínio científico</span>. O aluno é desafiado a construir questões a partir de um problema, elaborar hipóteses para sua solução, prever resultados de experimentos ou fenômenos e interpretar dados (em gráficos, tabelas, textos) para chegar a conclusões. Muitas questões do ENEM que apresentam dados experimentais ou cenários complexos testam diretamente essa habilidade, exigindo uma análise crítica e a formulação de um plano para resolver a situação.</p>
-                            <p class="text-xs text-gray-500 mt-2">Frequência: Média-Alta</p>
-                        </div>
-                    </div>
-                </div>
-                <p class="mt-6 text-base text-gray-700">Essas habilidades indicam que o ENEM busca estudantes que consigam aplicar o conhecimento de Química para analisar e resolver problemas complexos e relevantes para o mundo real.</p>
-            </section>
-            
-            <!-- Seção de Modalidades de Aplicação (Acordeão) -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
-                <h3 class="text-2xl font-bold text-center text-[#00A0B0] mb-6">Modalidades de Aplicação: Uma Prova, Múltiplos Formatos</h3>
-                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Apesar das diferenças no meio de aplicação, o conteúdo, a estrutura e a abordagem pedagógica da prova de Química permanecem consistentes em todas as versões do ENEM.</p>
-                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
-                    <button class="p-4 border-2 border-[#EB6841] rounded-lg text-center hover:bg-[#EB6841] hover:text-white transition duration-300 ease-in-out toggle-button" data-target="impresso-info" role="button" aria-expanded="false" aria-controls="impresso-info">
-                        <span class="text-2xl font-bold">ENEM 1ª aplicação</span>
-                        <span class="toggle-icon text-2xl ml-4">▶</span>
-                    </button>
-                    <button class="p-4 border-2 border-[#CC333F] rounded-lg text-center hover:bg-[#CC333F] hover:text-white transition duration-300 ease-in-out toggle-button" data-target="ppl-digital-info" role="button" aria-expanded="false" aria-controls="ppl-digital-info">
-                        <span class="text-2xl font-bold">ENEM PPL / Digital</span>
-                        <span class="toggle-icon text-2xl ml-4">▶</span>
-                    </button>
-                </div>
-                <div id="impresso-info" class="accordion-content hidden mt-6 text-left w-full max-w-2xl mx-auto bg-gray-50 p-4 rounded-lg border border-gray-200 overflow-x-auto">
-                    <h4 class="font-bold text-lg text-[#6A4A3C] mb-2">ENEM 1ª aplicação</h4>
-                    <p class="text-sm text-gray-700">Esta é a modalidade tradicional do ENEM, realizada anualmente em cadernos de questões e folhas de respostas físicas. É o formato mais amplamente utilizado e com maior número de inscritos. Sua estrutura e conteúdo servem como base para as outras modalidades.</p>
-                </div>
-                <div id="ppl-digital-info" class="accordion-content hidden mt-4 text-left w-full max-w-2xl mx-auto bg-gray-50 p-4 rounded-lg border border-gray-200 overflow-x-auto">
-                    <h4 class="font-bold text-lg text-[#6A4A3C] mb-2">ENEM PPL / Digital</h4>
-                    <p class="text-sm text-gray-700">O <span class="font-semibold">ENEM PPL (Pessoas Privadas de Liberdade)</span> é uma segunda aplicação da prova, com conteúdo equivalente ao ENEM 1ª aplicação, mas voltado para um público específico. O <span class="font-semibold">ENEM Digital</span> foi uma versão oferecida entre 2020 e 2022, realizada em computadores, mas com a mesma matriz de referência e estrutura da prova impressa. Apesar das diferenças de formato e público, ambos mantiveram a coerência pedagógica com o exame principal.</p>
-                </div>
-            </section>
-
-            <!-- Seção de Vagas de Medicina - Unificada -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">Vagas de Medicina no ENEM</h2>
-                <p class="text-lg text-gray-600 mb-6">Selecione a universidade e o campus para visualizar as vagas e notas de corte para o curso de Medicina:</p>
-                <div class="flex justify-center mb-6">
-                    <select id="universityCampusSelector" class="p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00A0B0] text-gray-800">
-                        <option value="">Selecione uma Universidade e Campus</option>
-                        <!-- As opções serão preenchidas por JavaScript -->
-                    </select>
-                </div>
-                <div id="vagas-display" class="accordion-content hidden mt-6 text-left w-full max-w-2xl mx-auto bg-gray-50 p-4 rounded-lg border border-gray-200 overflow-x-auto">
-                    <!-- A tabela com as vagas e notas de corte será injetada aqui pelo JavaScript -->
-                </div>
-            </section>
-            <!-- Fim da Nova Seção de Vagas de Medicina - Unificada -->
-
-            <!-- Seção de Análise Ano a Ano da Prova de Química -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">📊 Análise Ano a Ano da Prova de Química 📊</h2>
-                <p class="text-lg text-gray-600 mb-6">Explore os destaques da prova de Química em cada edição do ENEM, de 2009 a 2024. Clique no ano para ver a análise detalhada!</p>
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8" id="yearly-buttons-container">
-                    <!-- Botões dos anos gerados dinamicamente por JS -->
-                </div>
-                <div id="yearly-analysis-output" class="accordion-content hidden text-left w-full max-w-3xl mx-auto bg-gray-50 p-6 rounded-lg border border-gray-200 overflow-x-auto">
-                    <h4 class="font-bold text-xl text-[#6A4A3C] mb-2">Destaques do ENEM <span id="selectedYear"></span>:</h4>
-                    <p class="text-gray-800 mb-2"><span class="font-semibold">Resumo:</span> <span id="yearSummary"></span></p>
-                    <p class="text-gray-800 mb-2"><span class="font-semibold">Questões de Química:</span> <span id="yearChemistryQuestions"></span></p>
-                    <p class="text-gray-800 mb-2"><span class="font-semibold">Tipo de Aplicação:</span> <span id="yearApplicationType"></span></p>
-                    <p class="text-gray-800 mb-2"><span class="font-semibold">Temas Principais:</span> <span id="yearMainThemes"></span></p>
-                    <p class="text-gray-800 mb-2"><span class="font-semibold">Foco em Competências:</span> <span id="yearCompetencyFocus"></span></p>
-                    <p class="text-gray-800 mb-4"><span class="font-semibold">Habilidades Cobradas:</span> <span id="yearHabilidades"></span></p>
-                    <div class="chart-container mt-6">
-                        <canvas id="yearlyThemesChart"></canvas>
-                    </div>
-
-                    <!-- Nova seção para a tabela de questões detalhadas do ano -->
-                    <div id="yearlyDetailedQuestionsTableContainer" class="mt-8 pt-4 border-t border-gray-300">
-                        <!-- Tabela de questões detalhadas será injetada aqui -->
-                    </div>
-                    <!-- Fim da nova seção para a tabela -->
-                </div>
-            </section>
-
-            <!-- Seção de Busca de Questões Anteriores do ENEM -->
-            <section class="text-center bg-white rounded-lg shadow-lg p-8">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">🔎 Busca de Questões Anteriores do ENEM 🔎</h2>
-                <p class="text-lg text-gray-600 mb-6">Digite um tema de química para buscar uma questão que já caiu em provas anteriores do ENEM. Ideal para revisar tópicos específicos!</p>
-                <div class="flex flex-col items-center max-w-xl mx-auto">
-                    <input type="text" id="topicInput" placeholder="Ex: Eletroquímica, Termoquímica, Funções Orgânicas" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#00A0B0] mb-4 text-gray-800">
-                    <button id="generateQuestionBtn" class="bg-[#EB6841] text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-[#CC333F] transition duration-300 ease-in-out">
-                        Buscar Questão ENEM
-                    </button>
-                    <div id="loadingIndicator" class="mt-4 text-[#00A0B0] hidden" aria-live="polite">
-                        Buscando questão... Por favor, aguarde.
-                    </div>
-                    <div id="questionOutput" class="accordion-content hidden mt-6 text-left w-full bg-gray-50 p-6 rounded-lg border border-gray-200 overflow-x-auto">
-                        <p class="font-bold text-lg text-[#6A4A3C] mb-2">Questão Encontrada:</p>
-                        <p class="text-gray-800 mb-2"><span class="font-semibold">Ano:</span> <span id="questionYear"></span></p>
-                        <p class="text-gray-800 mb-2"><span class="font-semibold">Tipo de Aplicação:</span> <span id="questionType"></span></p>
-                        <p class="text-gray-800 mb-2"><span class="font-semibold">Tema Detalhado:</span> <span id="questionDetailedTopic"></span></p>
-                        <p class="text-gray-800 mb-2"><span class="font-semibold">Competência:</span> <span id="questionCompetence"></span></p>
-                        <p class="text-gray-800 mb-4"><span class="font-semibold">Habilidade:</span> <span id="questionSkill"></span></p>
-                        <div id="questionImageContainer" class="text-center mb-4"></div>
-                        <p id="questionText" class="text-gray-800 mb-4 font-medium"></p>
-                        <p class="font-bold text-base text-[#6A4A3C] mb-2">Alternativas:</p>
-                        <ul id="alternativesList" class="list-none space-y-2 text-gray-700"></ul>
-                        <p class="font-bold text-base text-[#00A0B0] mt-4 mb-2">Resposta Correta:</p>
-                        <p id="correctAnswer" class="text-gray-800"></p>
-                    </div>
-                    <div id="noQuestionFound" class="mt-6 text-center text-gray-600 hidden" aria-live="polite">
-                        Nenhuma questão encontrada para o tema digitado. Tente outro tema!
-                    </div>
-                </div>
-            </section>
-
-            <!-- Seção para Provas Completas do ENEM para Download -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8" id="full-exams-download">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">🔗 Provas Completas do ENEM para Download 🔗</h2>
-                <p class="text-lg text-gray-600 mb-6">Acesse as provas completas do ENEM em PDF para aprofundar seus estudos. Clique no ano para expandir e ver as modalidades disponíveis:</p>
-                <div id="full-exams-container" class="space-y-4">
-                    <!-- Conteúdo será gerado via JavaScript -->
-                </div>
-            </section>
-            <!-- Fim da seção de Provas Completas do ENEM para Download -->
-
-            <!-- Seção: Sobre o Professor Mamá -->
-            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8 text-center max-w-xl mx-auto">
-                <h2 class="text-2xl font-bold text-[#00A0B0] mb-4">✨ Sobre o Professor Mamá ✨</h2>
-                <div class="flex flex-col items-center">
-                    <!-- LINK RAW DIRETO da sua imagem no GitHub. -->
-                    <img 
-                        src="https://raw.githubusercontent.com/eusouomama/QuimicaNoENEM/9487fedb5d5ac8a30e2bfcbcbb2da708a56771f5/assets/images/mama.png" 
-                        alt="Foto do Professor Matheus Braga (Professor Mamá)" 
-                        class="w-40 h-40 rounded-full object-cover shadow-lg mb-6 border-4 border-[#EB6841]"
-                        onerror="this.onerror=null;this.src='https://placehold.co/160x160/CCCCCC/6A4A3C?text=Foto+Mamá+Não+Disponível'; this.alt='Foto do Professor Mamá não disponível.';">
-                    <p class="text-xl font-bold text-[#6A4A3C] mb-2">Matheus Braga – Mais conhecido como <span class="text-[#CC333F]">Professor Mamá</span></p>
-                    <p class="text-md text-gray-700 mb-3">Licenciado em Química pela Universidade de Brasília (UnB).</p>
-                    <p class="text-md text-gray-700 mb-3">Professor há mais de 10 anos na capital federal.</p>
-                    <p class="text-md text-gray-700">Apaixonado pela sala de aula e entusiasta das redes sociais, busca conectar-se aos alunos de forma mais acessível, tornando a Química parte do seu dia a dia de maneira envolvente.</p>
-                </div>
-            </section>
-            <!-- Fim da Seção: Sobre o Professor Mamá -->
-
-        </main>
-        
-        <footer class="text-center mt-12 pt-8 border-t border-gray-300">
-            <!-- Rodapé, se necessário adicionar conteúdo aqui -->
-        </footer>
-
-    </div>
-
-    <script>
-        // Variável para armazenar a instância do Chart.js para temas anuais, permitindo sua destruição e recriação
-        let yearlyThemesChartInstance = null; 
-
-        // Paleta de cores vibrantes e lúdicas para os gráficos
-        const energeticPlayfulPalette = ['#00A0B0', '#EB6841', '#CC333F', '#EDC951', '#6A4A3C', '#8A4A5C', '#3F6841', '#B0A000'];
-
-        /**
-         * Callback para formatar o título do tooltip do Chart.js.
-         * Garante que labels divididos em múltiplas linhas sejam exibidos corretamente.
-         * @param {Array<Object>} tooltipItems - Itens do tooltip.
-         * @returns {string} - Título formatado.
-         */
-        const tooltipTitleCallback = (tooltipItems) => {
-            const item = tooltipItems[0];
-            let label = item.chart.data.labels[item.dataIndex];
-            if (Array.isArray(label)) {
-                return label.join(' ');
-            }
-            return label;
-        };
-        
-        /**
-         * Função para quebrar rótulos longos em múltiplas linhas para melhor legibilidade em gráficos.
-         * @param {string} label - O rótulo a ser quebrado.
-         * @param {number} maxLength - O número máximo de caracteres antes de quebrar a linha.
-         * @returns {string|Array<string>} - O rótulo original ou um array de strings para múltiplas linhas.
-         */
-        const wrapLabel = (label, maxLength = 16) => { // Aumentado maxLength para 16
-            if (label.length <= maxLength) return label;
-            
-            const words = label.split(' ');
-            const lines = [];
-            let currentLine = '';
-
-            for (const word of words) {
-                // Se adicionar a próxima palavra exceder o limite e já houver algo na linha atual, inicia uma nova linha
-                if ((currentLine + word).length > maxLength && currentLine.length > 0) {
-                    lines.push(currentLine.trim());
-                    currentLine = word + ' ';
-                } else {
-                    currentLine += word + ' ';
-                }
-            }
-            lines.push(currentLine.trim()); // Adiciona a última linha
-            return lines;
-        };
-
-        // Helper function to standardize Habilidade format
-        function standardizeHabilidade(habilidadeString) {
-            const match = habilidadeString.match(/H(\d+)/);
-            return match ? `H${match[1]}` : habilidadeString;
-        }
-
-        // --- Dados dos Gráficos Principais ---
-
-        // Dados para o gráfico de distribuição por áreas da Química no ENEM
-        const areasData = {
-            labels: ['Química Geral', 'Físico-Química', 'Química Orgânica', 'Outras (Ambiental, Inorgânica)'],
-            datasets: [{
-                label: '% de Questões',
-                data: [30, 28, 27, 15], // Valores atualizados para refletir a nova base de dados
-                backgroundColor: energeticPlayfulPalette,
-                borderColor: '#FFFFFF',
-                borderWidth: 2
-            }]
-        };
-        // Inicializa o gráfico de Rosca (Doughnut Chart) para a distribuição por áreas
-        new Chart(document.getElementById('areasChart'), {
-            type: 'doughnut',
-            data: areasData,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom', // Legenda na parte inferior
-                        labels: {
-                            font: {
-                                size: 12
-                            },
-                            boxWidth: 20,
-                            padding: 10
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            title: tooltipTitleCallback
-                        }
-                    }
-                }
-            }
-        });
-
-        // Dados para o gráfico de foco cognitivo
-        const cognitiveData = {
-            labels: ['Compreender Fenômenos', 'Enfrentar Situações-Problema'],
-            datasets: [{
-                label: '% de Questões',
-                data: [65, 35], // Valores atualizados
-                backgroundColor: ['#CC333F', '#EB6841'],
-                borderColor: '#FFFFFF',
-                borderWidth: 2
-            }]
-        };
-        // Inicializa o gráfico de Pizza (Pie Chart) para o foco cognitivo
-        new Chart(document.getElementById('cognitiveChart'), {
-            type: 'pie',
-            data: cognitiveData,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom', // Legenda na parte inferior
-                        labels: {
-                            font: {
-                                size: 12
-                            },
-                            boxWidth: 20,
-                            padding: 10
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            title: tooltipTitleCallback
-                        }
-                    }
-                }
-            }
-        });
-        
-        // Dados brutos para os temas mais recorrentes
-        const topicsRawData = [
-            { label: 'Funções Orgânicas', value: 38 },
-            { label: 'Reações Orgânicas', value: 30 },
-            { label: 'Cinética Química', value: 26 },
-            { label: 'Eletroquímica (Pilhas)', value: 22 },
-            { label: 'Separação de Misturas', value: 20 },
-            { label: 'Concentração de Soluções', value: 19 },
-            { label: 'Química Ambiental', value: 18 },
-            { label: 'Termoquímica', value: 16 },
-            { label: 'Estrutura Atômica', value: 15 },
-            { label: 'Ligações Químicas', value: 14 }
-        ];
-
-        // Inicializa o gráfico de Barras Horizontal para os temas mais recorrentes
-        new Chart(document.getElementById('topicsChart'), {
-            type: 'bar',
-            data: {
-                labels: topicsRawData.map(d => wrapLabel(d.label)), // Aplica a função wrapLabel
-                datasets: [{
-                    label: 'Número de Questões (2009-2024)',
-                    data: topicsRawData.map(d => d.value),
-                    backgroundColor: energeticPlayfulPalette[0], // Usa a primeira cor da paleta
-                    borderColor: energeticPlayfulPalette[0],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                indexAxis: 'y', // Define o eixo Y como índice para barras horizontais
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        beginAtZero: true,
-                        ticks: {
-                           color: '#6A4A3C' // Cor dos rótulos do eixo X
-                        },
-                        grid: {
-                          color: '#E0E0E0' // Cor das linhas de grade do eixo X
-                        }
-                    },
-                    y: {
-                        ticks: {
-                            color: '#6A4A3C' // Cor dos rótulos do eixo Y
-                        },
-                        grid: {
-                            display: false // Esconde as linhas de grade do eixo Y
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: false // Esconde a legenda
-                    },
-                    tooltip: {
-                        callbacks: {
-                            title: tooltipTitleCallback
-                        }
-                    }
-                }
-            }
-        });
-
-
-        // --- Dados de Vagas de Medicina ---
-        // Contém informações sobre vagas de medicina em diferentes universidades e campi
-        const medicineVagasData = [
-            {
-                university: "Universidade Federal de Alagoas (UFAL)",
-                campus: "Arapiraca",
-                type: "Ampla Concorrência",
-                vagas: 15,
-                notaCorte: 785.60
-            },
-            {
-                university: "Universidade Federal de Alagoas (UFAL)",
-                campus: "Arapiraca",
-                type: "Cotas Lazer", // Exemplo de cota
-                vagas: 8,
-                notaCorte: 770.20
-            },
-            {
-                university: "Universidade Federal de Alagoas (UFAL)",
-                campus: "Maceió",
-                type: "Ampla Concorrência",
-                vagas: 25,
-                notaCorte: 802.15
-            },
-            {
-                university: "Universidade Federal de Alagoas (UFAL)",
-                campus: "Maceió",
-                type: "Cotas Lazer",
-                vagas: 12,
-                notaCorte: 790.50
-            },
-            {
-                university: "Universidade Federal do Rio de Janeiro (UFRJ)",
-                campus: "Cidade Universitária",
-                type: "Ampla Concorrência",
-                vagas: 30,
-                notaCorte: 815.30
-            },
-            {
-                university: "Universidade Federal do Rio de Janeiro (UFRJ)",
-                campus: "Cidade Universitária",
-                type: "Cotas Lazer",
-                vagas: 15,
-                notaCorte: 800.00
-            },
-            {
-                university: "Universidade de São Paulo (USP)",
-                campus: "São Paulo (Capital)",
-                type: "Ampla Concorrência",
-                vagas: 40,
-                notaCorte: 820.00
-            },
-            {
-                university: "Universidade de São Paulo (USP)",
-                campus: "São Paulo (Capital)",
-                type: "Cotas Lazer",
-                vagas: 20,
-                notaCorte: 805.00
-            },
-            // Adicione mais universidades e campus conforme necessário
-        ];
-
-        // --- Dados de Provas Completas do ENEM para Download ---
-        // Contém links para download das provas completas do ENEM por ano e tipo de aplicação
-        const fullExamsData = [
-            {
-                ano: 2024,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2024" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2024" },
-                    { tipo: "ENEM Digital - Caderno Verde", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2024" }
-                ]
-            },
-            {
-                ano: 2023,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2023" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2023" }
-                ]
-            },
-            {
-                ano: 2022,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2022" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2022" },
-                    { tipo: "ENEM Digital - Caderno Verde", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2022" }
-                ]
-            },
-            {
-                ano: 2021,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2021" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2021" },
-                    { tipo: "ENEM Digital - Caderno Verde", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2021" }
-                ]
-            },
-            {
-                ano: 2020,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2020" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2020" },
-                    { tipo: "ENEM Digital - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2020" }
-                ]
-            },
-            {
-                ano: 2019,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2019" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2019" },
-                ]
-            },
-            {
-                ano: 2018,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2018" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2018" },
-                ]
-            },
-            {
-                ano: 2017,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2017" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2017" },
-                ]
-            },
-            {
-                ano: 2016,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2016" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2016" },
-                ]
-            },
-            {
-                ano: 2015,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2015" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2015" },
-                ]
-            },
-            {
-                ano: 2014,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2014" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2014" },
-                ]
-            },
-            {
-                ano: 2013,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2013" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2013" },
-                ]
-            },
-            {
-                ano: 2012,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2012" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2012" },
-                ]
-            },
-            {
-                ano: 2011,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2011" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2011" },
-                ]
-            },
-            {
-                ano: 2010,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Amarelo", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2010" },
-                    { tipo: "ENEM PPL - Caderno Branco", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2010" },
-                ]
-            },
-            {
-                ano: 2009,
-                downloads: [
-                    { tipo: "ENEM 1ª Aplicação - Caderno Azul", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2009" },
-                    { tipo: "ENEM PPL - Caderno Rosa", url: "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gab/2009" },
-                ]
-            },
-        ];
-
-        // Raw content from CÓDIGO.txt, now correctly placed as a string
-        const rawCsvContent = `"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2024","Impressa","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2024","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2024","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2024","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2024","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2024","Impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2024","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2024","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2024","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2024","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2024","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2024","Impressa","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2024","Impressa","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"2024","Digital","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","Digital","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2024","Digital","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2024","Digital","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2024","Digital","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2024","Digital","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2024","Digital","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2024","Digital","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2024","Digital","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","Digital","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2024","Digital","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2024","Digital","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2024","Digital","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2024","Digital","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2024","Digital","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"2024","PPL","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2024","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2024","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2024","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2024","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2024","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2024","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2024","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2024","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2024","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2024","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2024","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2024","PPL","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2024","PPL","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2023","PPL","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2023","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2023","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2023","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2023","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2023","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2023","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2023","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2023","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2023","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2023","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2023","PPL","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2023","PPL","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"2023","PPL","Analisar","Ciências da Natureza – Química","Produção de fertilizantes nitrogenados e controle ambiental","C7","H26"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2023","Digital","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","Digital","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2023","Digital","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2023","Digital","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2023","Digital","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2023","Digital","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2023","Digital","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","Habilidade Avaliada":"H24"
-"2023","Digital","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2023","Digital","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","Digital","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2023","Digital","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2023","Digital","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2023","Digital","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2023","Digital","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2023","Digital","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2023","Impressa","Interpretar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2023","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2023","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2023","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2023","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2023","Impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2023","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2023","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2023","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2023","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2023","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2023","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2023","Impressa","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2023","Impressa","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2022","PPL","Interpretar","Ciências da Natureza – Química","Propriedades físico-químicas de substâncias orgânicas","C7","H24"
-"2022","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2022","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2022","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2022","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2022","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2022","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2022","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2022","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2022","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2022","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2022","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2022","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2022","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades físico-químicas de substâncias orgânicas","C7","H24"
-"2022","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2022","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2022","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2022","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2022","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2022","Impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2022","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2022","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2022","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2022","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2022","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2022","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2022","Impressa","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2022","Impressa","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2021","PPL","Interpretar","Ciências da Natureza – Química","Propriedades físico-químicas de substâncias orgânicas","C7","H24"
-"2021","PPL","Aplicar","Ciências da Natureza – Química","Reações de neutralização em processos industriais","C7","H25"
-"2021","PPL","Analisar","Ciências da Natureza – Química","Impacto ambiental de compostos químicos industriais","C7","H26"
-"2021","PPL","Explicar","Ciências da Natureza – Química","Processos de separação de misturas no cotidiano","C7","H24"
-"2021","PPL","Calcular","Ciências da Natureza – Química","Concentração de soluções químicas","C7","H24"
-"2021","PPL","Interpretar","Ciências da Natureza – Química","Reações de oxirredução em sistemas biológicos","C7","H24"
-"2021","PPL","Aplicar","Ciências da Natureza – Química","Uso de indicadores ácido-base em análises químicas","C7","H25"
-"2021","PPL","Analisar","Ciências da Natureza – Química","Comportamento de gases ideais em diferentes condições","C7","H26"
-"2021","PPL","Explicar","Ciências da Natureza – Química","Fenômenos de corrosão e prevenção em materiais metálicos","C7","H24"
-"2021","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reações químicas","C7","H24"
-"2021","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros sintéticos e naturais","C7","H24"
-"2021","PPL","Aplicar","Ciências da Natureza – Química","Processos de purificação de água","C7","H25"
-"2021","PPL","Analisar","Ciências da Natureza – Química","Efeitos de substâncias químicas no meio ambiente","C7","H26"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2021","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades físico-químicas de substâncias orgânicas","C7","H24"
-"2021","Impressa","Aplicar","Ciências da Natureza – Química","Reações de neutralização em processos industriais","C7","H25"
-"2021","Impressa","Analisar","Ciências da Natureza – Química","Impacto ambiental de compostos químicos industriais","C7","H26"
-"2021","Impressa","Explicar","Ciências da Natureza – Química","Processos de separação de misturas no cotidiano","C7","H24"
-"2021","Impressa","Calcular","Ciências da Natureza – Química","Concentração de soluções químicas","C7","H24"
-"2021","Impressa","Interpretar","Ciências da Natureza – Química","Reações de oxirredução em sistemas biológicos","C7","H24"
-"2021","Impressa","Aplicar","Ciências da Natureza – Química","Uso de indicadores ácido-base em análises químicas","C7","H25"
-"2021","Impressa","Analisar","Ciências da Natureza – Química","Comportamento de gases ideais em diferentes condições","C7","H26"
-"2021","Impressa","Explicar","Ciências da Natureza – Química","Fenômenos de corrosão e prevenção em materiais metálicos","C7","H24"
-"2021","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reações químicas","C7","H24"
-"2021","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros sintéticos e naturais","C7","H24"
-"2021","Impressa","Aplicar","Ciências da Natureza – Química","Processos de purificação de água","C7","H25"
-"2021","Impressa","Analisar","Ciências da Natureza – Química","Efeitos de substâncias químicas no meio ambiente","C7","H26"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2012","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2012","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2012","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2012","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2012","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2012","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2012","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2012","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2012","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2012","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2012","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2012","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2012","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2012","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2012","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2012","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2012","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2012","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2012","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2012","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2012","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2012","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2012","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2012","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2013","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2013","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2013","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2013","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2013","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2013","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2013","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2013","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2013","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2013","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2013","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2013","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2013","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2013","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2013","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2013","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2013","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2013","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2013","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2013","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2013","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2013","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2013","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2013","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2010","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2010","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2010","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2010","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2010","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2010","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2010","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2010","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2010","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2010","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2010","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2010","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2010","Impressa","Aplicar","Ciências da Natureza – Química","Reações de oxirredução em pilhas e baterias","C7","H25"
-"2010","Impressa","Analisar","Ciências da Natureza – Química","Impacto de poluentes atmosféricos sobre chuvas ácidas","C7","H27"
-"2010","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de metais alcalinos e suas reações","C7","H24"
-"2010","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2010","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2010","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2010","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2010","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2010","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2010","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","Habilidade Avaliada":"H24"
-"2010","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2010","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2010","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2010","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2010","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2010","PPL","Aplicar","Ciências da Natureza – Química","Reações de oxirredução em pilhas e baterias","C7","H25"
-"2010","PPL","Analisar","Ciências da Natureza – Química","Impacto de poluentes atmosféricos sobre chuvas ácidas","C7","H27"
-"2010","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de metais alcalinos e suas reações","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2009","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2009","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2009","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2009","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2009","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2009","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2009","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2009","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2009","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2009","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2009","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2009","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2009","Impressa","Aplicar","Ciências da Natureza – Química","Reações de oxirredução em pilhas e baterias","C7","H25"
-"2009","Impressa","Analisar","Ciências da Natureza – Química","Impacto de poluentes atmosféricos sobre chuvas ácidas","C7","H27"
-"2009","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades de metais alcalinos e suas reações","C7","H24"
-"2009","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2009","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2009","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2009","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2009","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2009","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2009","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2009","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2009","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2009","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2009","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2009","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2009","PPL","Aplicar","Ciências da Natureza – Química","Reações de oxirredução em pilhas e baterias","C7","H25"
-"2009","PPL","Analisar","Ciências da Natureza – Química","Impacto de poluentes atmosféricos sobre chuvas ácidas","C7","H27"
-"2009","PPL","Interpretar","Ciências da Natureza – Química","Propriedades de metais alcalinos e suas reações","C7","H24"
-
-
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2011","Impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2011","Impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2011","Impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2011","Impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2011","Impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2011","Impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2011","Impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2011","Impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2011","Impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2011","Impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2011","Impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2011","Impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2011","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2011","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2011","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2011","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2011","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2011","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2011","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2011","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2011","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2011","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2011","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2011","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2014","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade em contextos ambientais/tecnológicos","C7","H25"
-"2014","PPL","Comparar","Ciências da Natureza – Química","Ligações intermoleculares (ponto de ebulição/solubilidade)","C7","H24"
-"2014","PPL","Analisar e calcular","Ciências da Natureza – Química","Reações inorgânicas / estequiometria (água e tratamento)","C7","H25"
-"2014","PPL","Aplicar","Ciências da Natureza – Química","Eletroquímica (pilhas e reações redox)","C7","H25"
-"2014","PPL","Calcular rendimento/pureza","Ciências da Natureza – Química","Estequiometria com rendimento e pureza (geral)","C7","H24"
-"2014","PPL","Aplicar concentração","Ciências da Natureza – Química","Diluição de soluções","C7","H24"
-"2014","PPL","Interpretar","Ciências da Natureza – Química","Unidades de concentração (M, %)","C7","H24"
-"2014","PPL","Analisar","Ciências da Natureza – Química","Termoquímica: calor de combustão","C7","H26"
-"2014","PPL","Interpretar","Ciências da Natureza – Química","Equilíbrio químico / deslocamento de equilíbrio","C7","H26"
-"2014","PPL","Analisar e calcular","Ciências da Natureza – Química","Hidrólise de sais e pH","C7","H27"
-"2014","PPL","Interpretar","Ciências da Natureza – Química","Equilíbrio iônico e pH","C7","H27"
-"2014","PPL","Comparar densidade","Ciências da Natureza – Química","Densidade de substâncias (gelo vs líquidos)","C7","H25"
-"2014","PPL","Explicar","Ciências da Natureza – Química","Polímeros não biodegradáveis (sacos plásticos)","C7","H24"
-"2014","PPL","Calcular","Ciências da Natureza – Química","Pureza de calcocita (Cu2S → Cu) — cobre metálico","C7","H24"
-"2014","PPL","Analisar rendimento","Ciências da Natureza – Química","Bisfenol-A (rendimento da síntese)","C7","H24"
-"2014","PPL","Interpretar reação","Ciências da Natureza – Química","Bafômetro: reações químicas envolvidas","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2014","impressa","Analisar e aplicar","Ciências da Natureza - Química","Desinfecção de água com HClO (oxidação/cloração)","C7 – Apropriar-se de conhecimentos de Química","H25 – Caracterizar materiais/substâncias e etapas de obtenção/uso"
-"2014","impressa","Analisar e decidir","Ciências da Natureza - Química","Recuperação de prata de reveladores de raio-X (eletroquímica/ambiente)","C7 – Apropriar-se de conhecimentos de Química","H27 – Avaliar propostas de intervenção ambiental com base em Química"
-"2014","impressa","Identificar e classificar","Ciências da Natureza - Química","Estereoquímica em fármacos (talidomida; enantiômeros e quiralidade)","C7 – Apropriar-se de conhecimentos de Química","H24 – Utilizar códigos/nomenclatura e representações químicas"
-"2014","impressa","Analisar processos","Ciências da Natureza - Química","Biodiesel/ésteres e ácidos graxos (propriedades e estabilidade oxidativa)","C7 – Apropriar-se de conhecimentos de Química","H26 – Implicações na produção/consumo de recursos energéticos"
-"2014","impressa","Aplicar e julgar","Ciências da Natureza - Química","Água dura: remoção de Ca²⁺/Mg²⁺ (precipitação/troca iônica)","C7 – Apropriar-se de conhecimentos de Química","H27 – Avaliar intervenção no meio (tratamento de água)"
-"2014","impressa","Selecionar método","Ciências da Natureza - Química","Separação industrial de fenol e acetona (propriedades físico-químicas; destilação)","C7 – Apropriar-se de conhecimentos de Química","H25 – Etapas e rendimentos em processos químicos"
-"2014","impressa","Explicar fenômeno","Ciências da Natureza - Química","Neutralização de maus odores com vinagre (ácido–base)","C7 – Apropriar-se de conhecimentos de Química","H25 – Propriedades/uso de substâncias no cotidiano"
-"2014","impressa","Analisar impactos","Ciências da Natureza - Química","Dessulfurização de gases (SO₂ → sulfito/sulfato; mitigação de chuva ácida)","C7 – Apropriar-se de conhecimentos de Química","H27 – Avaliar propostas de mitigação ambiental"
-"2014","impressa","Calcular e interpretar","Ciências da Natureza - Química","Rendimento na produção de gesso (estequiometria)","C7 – Apropriar-se de conhecimentos de Química","H25 – Etapas/rendimento de processos de obtenção"
-"2014","impressa","Reconhecer e classificar","Ciências da Natureza - Química","Cadeias carbônicas: insaturada, ramificada e heterogênea (orgânica)","C7 – Apropriar-se de conhecimentos de Química","H24 – Códigos/nomenclatura para caracterizar substâncias"
-"2014","impressa","Monitorar e decidir","Ciências da Natureza - Química","Biorremediação de naftaleno (limites legais solo/água; tomada de decisão)","C7 – Apropriar-se de conhecimentos de Química","H27 – Avaliar intervenção ambiental baseada em dados químicos"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2015","impressa","Analisar","Ciências da Natureza - Química","Química Verde: rotas limpas para síntese (acetato, ambiental)","C7","H27"
-"2015","impressa","Interpretar","Ciências da Natureza - Química","Termoquímica: mal das alturas e hemoglobina oxigenada","C7","H26"
-"2015","impressa","Aplicar","Ciências da Natureza - Química","Separação: óleo e plástico nanomaterial de LCC, castanha-de-caju","C7","H25"
-"2015","impressa","Explicar","Ciências da Natureza - Química","Fenômeno de fusão espontânea da soda cáustica sólida","C7","H24"
-"2015","impressa","Calcular","Ciências da Natureza - Química","Hidroponia: volume de solução nutritiva (mol/L cálculo)","C7","H24"
-"2015","impressa","Analisar","Ciências da Natureza - Química","Corrosão e revestimento: lata de conserva (aço/estanho/verniz)","C7","H25"
-"2015","impressa","Identificar","Ciências da Natureza - Química","Feromônios: funções orgânicas dos compostos (trilha/alarme)","C7","H24"
-"2015","impressa","Aplicar","Ciências da Natureza - Química","Oxidação de alceno por KMnO₄: transformação em ácidos carboxílicos","C7","H25"
-"2015","impressa","Calcular equilíbrio","Ciências da Natureza - Química","Carbonato de cálcio em efluentes: constante de equilíbrio","C7","H24"
-"2015","impressa","Entender","Ciências da Natureza - Química","Reação em cadeia nuclear (bomba atômica)","C7","H24"
-"2015","impressa","Calcular","Ciências da Natureza - Química","Rendimento: zinco metálico a partir de esfalerita (ZnS)","C7","H24"
-"2015","impressa","Interpretar","Ciências da Natureza - Química","Pesticidas organoclorados: lipofilicidade e bioacumulação","C7","H27"
-"2015","impressa","Explicar","Ciências da Natureza - Química","Calda bordalesa: oxirredução e formação de mancha avermelhada","C7","H25"
-"2015","impressa","Interpretar","Ciências da Natureza – Química","Combustão dentro de frasco: consumo de oxigênio e mudança de pH","C7","H26"
-"2015","impressa","Calcular termoelétrico","Ciências da Natureza – Química","Entalpia de combustão de bio-óleo e liberação de energia","C7","H26"
-"2015","impressa","Explicar","Ciências da Natureza – Química","Destilação fracionada do petróleo (produção de gasolina)","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2015","PPL","Identificar","Ciências da Natureza - Química","Acúmulo de plásticos: densidade diferencial para separação","C7","H24"
-"2015","PPL","Analisar adulteração","Ciências da Natureza - Química","Adulteração de combustível: propriedades físicas similares","C7","H25"
-"2015","PPL","Compreender colóides","Ciências da Natureza - Química","Sistemas coloidais e desestabilização por solvente (etanol)","C7","H25"
-"2015","PPL","Calcular","Ciências da Natureza - Química","Produção de cobre a partir de calcosita: rendimento e massa","C7","H24"
-"2015","PPL","Comparar energia","Ciências da Natureza - Química","Substituição do carvão por urânio: massa de CO₂ evitada","C7","H26"
-"2015","PPL","Calcular densidade","Ciências da Natureza - Química","Densidade da mistura etanol/água e fração de etanol (%)","C7","H24"
-"2015","PPL","Identificar sal","Ciências da Natureza - Química","Dessulfurização por calcário: fórmula correta do sal formado","C7","H24"
-"2015","PPL","Calcular concentração","Ciências da Natureza - Química","Concentração de cafeína em café (mol/L)","C7","H24"
-"2015","PPL","Identificar polímero","Ciências da Natureza - Química","Poliamida: nomenclatura do Nylon sintetizado (ácido + diamina)","C7","H24"
-"2015","PPL","Selecionar método","Ciências da Natureza - Química","Separação de frações do petróleo: destilação","C7","H25"
-"2015","PPL","Classificar polímero","Ciências da Natureza - Química","PLA: tipo de polímero de condensação formado (poliéster)","C7","H24"
-"2015","PPL","Avaliar qualidade","Ciências da Natureza - Química","Vinagre: amostra dentro de faixa permitida (%)","C7","H24"
-"2015","PPL","Interpretar pH","Ciências da Natureza - Química","Efluentes: identificar qual é básico pelo pH medido","C7","H27"
-"2015","PPL","Analisar branqueamento","Ciências da Natureza - Química","Processos de branqueamento que geram organoclorados","C7","H27"
-"2015","PPL","Aplicar eletroquímica","Ciências da Natureza - Química","Eletrólise do alumínio: reações de cátodo e ânodo","C7","H25"
-"2015","PPL","Explicar estabilidade","Ciências da Natureza - Química","Propriedade que permite formação de sais de amônio estáveis a partir de aminas","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2016","impressa","Interpretar","Ciências da Natureza – Química","Spray de pimenta: lavagens ineficazes com água (solubilidade/espécie química)","C7","H24"
-"2016","impressa","Analisar","Ciências da Natureza – Química","Destilação do benzeno vs trimerização do acetileno (entalpia)","C7","H26"
-"2016","impressa","Comparar","Ciências da Natureza – Química","Contaminação com bário e teste de solubilidade com HCl e H₂SO₄","C7","H25"
-"2016","impressa","Identificar isomeria","Ciências da Natureza – Química","Estereoisomeria em feromônios (talidomida é semelhante)","C7","H24"
-"2016","impressa","Aplicar","Ciências da Natureza – Química","Produção de etanol a partir de milho: hidrólise","C7","H25"
-"2016","impressa","Calcular rendimento","Ciências da Natureza – Química","Rendimento molar na síntese de metanol (CH₃Br + NaOH)","C7","H24"
-"2016","impressa","Explicar fenômeno","Ciências da Natureza – Química","Adsorção de benzeno em carvão ativado (interações intermoleculares)","C7","H24"
-"2016","impressa","Analisar potencial","Ciências da Natureza – Química","Biocélulas microbianas: número mínimo para alcançar diferença de potencial em série","C7","H25"
-"2016","impressa","Interpretar","Ciências da Natureza – Química","Fases da matéria segundo Platão vs estados físicos contemporâneos","C7","H24"
-"2016","impressa","Calcular","Ciências da Natureza – Química","Concentração de fósforo na vinhaça gerada pela produção de etanol","C7","H24"
-"2016","impressa","Compreender técnica","Ciências da Natureza – Química","Datação por carbono-14 (DNA de mamute)","C7","H24"
-"2016","impressa","Identificar processo","Ciências da Natureza – Química","Aromatização por evaporação de compostos voláteis na sauna","C7","H25"
-"2016","impressa","Analisar","Ciências da Natureza – Química","Propiedades físicas (polaridade) e dissolução do óleo (Interações intermoleculares)","C7","H24"
-"2016","impressa","Aplicar","Ciências da Natureza – Química","Termoquímica: efeito do “mal das alturas” na hemoglobina","C7","H26"
-"2016","impressa","Calcular equilíbrio","Ciências da Natureza – Química","Equilíbrio químico em reações inorgânicas (processos cotidianos)","C7","H26"
-"2016","impressa","Interpretar","Ciências da Natureza – Química","Soluções e radioatividade (radioatividade em contextos ambientais)","C7","H26"
-"2016","impressa","Resolver separação","Ciências da Natureza – Química","Separação de substâncias: físico-química – polímeros ou nanomateriais","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2016","PPL","Analisar","Ciências da Natureza – Química","Tensoativos: detergente melhora molhabilidade via redução da tensão superficial","C7","H25"
-"2016","PPL","Compreender","Ciências da Natureza – Química","Energia nuclear por fissão de urânio (energia/impacto)","C7","H26"
-"2016","PPL","Explicar contaminação","Ciências da Natureza – Química","Óleo de cozinha forma película e prejudica trocas gasosas (densidade/interação)","C7","H24"
-"2016","PPL","Comparar materiais","Ciências da Natureza – Química","Diferença entre sacolas biodegradáveis e polietileno comum (biodegradação)","C7","H24"
-"2016","PPL","Equilibrar pH","Ciências da Natureza – Química","Equilíbrio entre CO₃²⁻ e HCO₃⁻ em águas marinhas (pH, equilíbrio)","C7","H27"
-"2016","PPL","Explicar reação exotérmica","Ciências da Natureza – Química","Reação do magnésio com água aquece alimentos (reações exotérmicas)","C7","H25"
-"2016","PPL","Interpretar","Ciências da Natureza – Química","Fenômeno do etileno no amadurecimento de frutos (bioquímica)","C7","H26"
-"2016","PPL","Calcular energia","Ciências da Natureza – Química","Eficiência de combustíveis: calor liberado por diferentes combustíveis","C7","H26"
-"2016","PPL","Calcular emissão","Ciências da Natureza – Química","Emissão de CO₂ por veículo baseado no conteúdo de carbono da gasolina","C7","H26"
-"2016","PPL","Comparar energia","Ciências da Natureza – Química","Fissão nuclear vs combustão em liberação de energia (J/g)","C7","H26"
-"2016","PPL","Aplicar precipitação","Ciências da Natureza – Química","Tratamento de água: precipitação com carbonato de sódio e sulfato de alumínio","C7","H25"
-"2016","PPL","Detectar adulteração","Ciências da Natureza – Química","Combustíveis adulterados e testes laboratoriais (biodiesel na lei)","C7","H27"
-"2016","PPL","Aplicar eletroquímica","Ciências da Natureza – Química","Eletrólise do alumínio: reações no ânodo e cátodo","C7","H25"
-"2016","PPL","Explicar estabilidade","Ciências da Natureza – Química","Propriedade que permite formação de sais de amônio estáveis a partir de aminas","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2017","impressa","Interpretar","Ciências da Natureza – Química","Soluções (concentração, coligativas)","C7","H24"
-"2017","impressa","Aplicar","Ciências da Natureza – Química","Eletroquímica (reações, pilhas)","C7","H25"
-"2017","impressa","Identificar","Ciências da Natureza – Química","Atomística (estrutura atômica)","C7","H24"
-"2017","impressa","Comparar","Ciências da Natureza – Química","Ligações químicas (forças intermoleculares)","C7","H24"
-"2017","impressa","Interpretar","Ciências da Natureza – Química","Radioatividade","C7","H26"
-"2017","impressa","Analisar","Ciências da Natureza – Química","Matéria e suas transformações","C7","H24"
-"2017","impressa","Aplicar","Ciências da Natureza – Química","Reações orgânicas (tipos e mecanismos)","C7","H25"
-"2017","impressa","Analisar","Ciências da Natureza – Química","Equilíbrio iônico (pH)","C7","H27"
-"2017","impressa","Explicar","Ciências da Natureza – Química","Propriedades coligativas","C7","H24"
-"2017","impressa","Aplicar e calcular","Ciências da Natureza – Química","Estequiometria (cálculo quantitativo)","C7","H24"
-"2017","impressa","Analisar","Ciências da Natureza – Química","Termoquímica","C7","H26"
-"2017","impressa","Identificar","Ciências da Natureza – Química","Atomística (isótopos, massa molar)","C7","H24"
-"2017","impressa","Comparar","Ciências da Natureza – Química","Propriedades dos compostos orgânicos (polaridade, solubilidade)","C7","H24"
-"2017","impressa","Aplicar","Ciências da Natureza – Química","Reações orgânicas (transformações químicas)","C7","H25"
-"2017","impressa","Explicar","Ciências da Natureza – Química","Técnicas de separação (cromatografia, centrifugação)","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2017","PPL","Interpretar","Ciências da Natureza – Química","Radiação no tratamento do câncer (radioatividade: tipo de radiação)","C7","H26"
-"2017","PPL","Analisar","Ciências da Natureza – Química","Adulteração do leite por NaOH (neutralização / pH)","C7","H27"
-"2017","PPL","Avaliar impacto ambiental","Ciências da Natureza – Química","Reciclagem/lâmpadas fluorescentes: recuperação de mercúrio","C7","H27"
-"2017","PPL","Analisar impacto","Ciências da Natureza – Química","Chaminé: reação de poluentes e chuva ácida (SO₂ → H₂SO₄)","C7","H27"
-"2017","PPL","Calcular","Ciências da Natureza – Química","Fixação de CO₂ por árvores vs emissão de gasolina (estequiometria ambiental)","C7","H26"
-"2017","PPL","Aplicar eletroquímica","Ciências da Natureza – Química","Eletrólise de NaCl: produto secundário (H₂ gás)","C7","H25"
-"2017","PPL","Explicar fenômeno","Ciências da Natureza – Química","Cor da chama alterada por sais presentes na água de cozimento (espectro de emissão)","C7","H24"
-"2017","PPL","Explicar","Ciências da Natureza – Química","Núcleo de condensação e formação de chuva via reação ácido/base","C7","H24"
-"2017","PPL","Calcular","Ciências da Natureza – Química","Síntese de AAS (ácido acetilsalicílico): cálculo de reagentes para produção (rendimento)","C7","H24"
-"2017","PPL","Calcular","Ciências da Natureza – Química","Redução de FeO pelo CO (siderurgia): entalpia ΔH","C7","H26"
-"2017","PPL","Contextualizar","Ciências da Natureza – Química","Gases nobres: por que o flúor reage com xenônio (eletropositividade)","C7","H24"
-"2017","PPL","Aplicar","Ciências da Natureza – Química","Cromatografia em papel dos pigmentos do pimentão (interações intermoleculares)","C7","H25"
-"2017","PPL","Comparar fontes de energia","Ciências da Natureza – Química","Comparação de etanol e gasolina: combustão e liberação de energia","C7","H26"
-"2017","PPL","Analisar métodos analíticos","Ciências da Natureza – Química","Teste de ácidos: uso de indicadores para identificação de pH","C7","H24"
-"2017","PPL","Avaliar deslocamento","Ciências da Natureza – Química","Efeito da temperatura sobre deslocamento de equilíbrio químico","C7","H26"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2018","impressa","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2018","impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2018","impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2018","impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2018","impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2018","impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2018","impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2018","impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2018","impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2018","impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2018","impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2018","impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2018","impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2018","impressa","Analisar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2018","impressa","Explicar fenômeno","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2018","PPL","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2018","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2018","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2018","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2018","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2018","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2018","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","Habilidade Avaliada":"H24"
-"2018","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2018","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2018","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2018","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2018","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2018","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2019","impressa","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2019","impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2019","impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2019","impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2019","impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2019","impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2019","impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2019","impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2019","impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2019","impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2019","impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2019","impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2019","impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2019","impressa","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2019","impressa","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2019","PPL","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2019","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2019","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2019","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2019","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2019","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2019","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2019","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2019","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2019","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2019","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2019","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2019","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2019","PPL","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2019","PPL","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2020","impressa","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2020","impressa","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2020","impressa","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2020","impressa","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2020","impressa","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2020","impressa","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2020","impressa","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2020","impressa","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2020","impressa","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2020","impressa","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2020","impressa","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2020","impressa","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2020","impressa","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","Habilidade Avaliada":"H24"
-"2020","impressa","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2020","impressa","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-"Ano","Tipo de Prova","Foco Cognitivo","Área do Conhecimento","Assunto/Tema","Competência Avaliada","Habilidade Avaliada"
-"2020","PPL","Interpretar","Ciências da Natureza – Química","Cores de indicadores para identificação de soluções ácidas e básicas","C7","H24"
-"2020","PPL","Calcular","Ciências da Natureza – Química","Rendimento de reação de produção de ácido acetilsalicílico","C7","H24"
-"2020","PPL","Analisar","Ciências da Natureza – Química","Equilíbrio químico em sistemas cotidianos (temperatura e deslocamento)","C7","H26"
-"2020","PPL","Explicar","Ciências da Natureza – Química","Densidade e miscibilidade de líquidos orgânicos (óleo e álcool)","C7","H24"
-"2020","PPL","Aplicar","Ciências da Natureza – Química","Eletrólise de sais e formação de produtos (H₂, Cl₂)","C7","H25"
-"2020","PPL","Interpretar","Ciências da Natureza – Química","Radioatividade e meia-vida em contextos ambientais","C7","H26"
-"2020","PPL","Comparar","Ciências da Natureza – Química","Propriedades de polímeros biodegradáveis vs plásticos comuns","C7","H24"
-"2020","PPL","Calcular","Ciências da Natureza – Química","Concentração molar em soluções após diluição","C7","H24"
-"2020","PPL","Explicar","Ciências da Natureza – Química","Reações ácido-base na neutralização de efluentes","C7","H27"
-"2020","PPL","Analisar","Ciências da Natureza – Química","Combustão de diferentes combustíveis e emissão de CO₂","C7","H26"
-"2020","PPL","Aplicar","Ciências da Natureza – Química","Extração de alumínio por eletrólise (reações no cátodo e ânodo)","C7","H25"
-"2020","PPL","Interpretar","Ciências da Natureza – Química","Propriedades intermoleculares e ponto de ebulição de líquidos","C7","H24"
-"2020","PPL","Calcular","Ciências da Natureza – Química","Estequiometria em reações de síntese orgânica","C7","H24"
-"2020","PPL","Explicar","Ciências da Natureza – Química","Toxicidade de compostos orgânicos e impacto ambiental","C7","H27"
-"2020","PPL","Aplicar","Ciências da Natureza – Química","Separação de misturas: destilação e filtração","C7","H25"
-`;
-
-        let initialEnemData = []; // This will be populated by the parsed CSV content
-        let detailedYearlyQuestionsData = []; // Global para dados anuais detalhados do CSV
-        let pastQuestionsData = []; // Global para questões de busca do CSV
-        let enemByYearAnalysisData = []; // Global para dados de análise por ano do CSV
-
-
-        /**
-         * Função para analisar uma string CSV, lidando com vírgulas dentro de aspas.
-         * @param {string} csvString - A string CSV a ser analisada.
-         * @returns {Array<Object>} - Um array de objetos, onde cada objeto é uma linha do CSV.
-         */
-        function parseCsv(csvString) {
-            const lines = csvString.trim().split('\n');
-            if (lines.length === 0) return [];
-
-            // Identifica o índice da primeira linha de cabeçalho válida
-            let headerIndex = -1;
-            for (let i = 0; i < lines.length; i++) {
-                if (lines[i].startsWith('"Ano","Tipo de Prova"')) {
-                    headerIndex = i;
-                    break;
-                }
-            }
-
-            if (headerIndex === -1) {
-                console.error("CSV malformado: Não foi possível encontrar a linha de cabeçalho.");
-                return [];
-            }
-
-            const headers = lines[headerIndex].replace(/"/g, '').split(',');
-            const result = [];
-
-            // Começa a processar as linhas de dados após o primeiro cabeçalho
-            for (let i = headerIndex + 1; i < lines.length; i++) {
-                const currentLine = lines[i];
-                // Ignora linhas vazias ou linhas que são cabeçalhos repetidos
-                if (!currentLine.trim() || currentLine.startsWith('"Ano","Tipo de Prova"')) continue; 
-
-                const values = [];
-                let inQuote = false;
-                let currentValue = '';
-                for (let j = 0; j < currentLine.length; j++) {
-                    const char = currentLine[j];
-                    if (char === '"') {
-                        inQuote = !inQuote;
-                    } else if (char === ',' && !inQuote) {
-                        values.push(currentValue.trim().replace(/^"|"$/g, '')); // Remove aspas do valor
-                        currentValue = '';
-                    } else {
-                        currentValue += char;
-                    }
-                }
-                values.push(currentValue.trim().replace(/^"|"$/g, '')); // Adiciona o último valor
-
-                if (values.length === headers.length) {
-                    const rowObject = {};
-                    for (let k = 0; k < headers.length; k++) {
-                        rowObject[headers[k]] = values[k];
-                    }
-                    result.push(rowObject);
-                } else {
-                    // console.warn('Linha malformada ignorada:', currentLine); // Comentado para evitar poluição do console
-                }
-            }
-            return result;
-        }
-
-        /**
-         * Processa os dados brutos do ENEM, filtrando provas "Digital" e populando as variáveis globais.
-         * @param {Array<Object>} rawData - Os dados brutos do ENEM.
-         * @returns {Array<Object>} - Um array de objetos, onde cada objeto é uma linha do CSV (filtrado).
-         */
-        function processEnemRawData(rawData) {
-            // Filtra os dados para remover as provas "Digital"
-            return rawData.filter(row => row['Tipo de Prova'] !== 'Digital');
-        }
-
-        /**
-         * Prepara os dados do ENEM para uso nas seções de análise e busca.
-         * Popula detailedYearlyQuestionsData, pastQuestionsData e enemByYearAnalysisData.
-         */
-        function prepareEnemData(data) {
-            const tempDetailedYearlyQuestionsData = [];
-            const tempPastQuestionsData = [];
-            const tempEnemByYearAnalysisData = [];
-            
-            // Garante que os anos sejam únicos e ordenados do mais recente para o mais antigo, filtrando NaN
-            const years = [...new Set(data.map(row => parseInt(row.Ano)).filter(year => !isNaN(year)))].sort((a, b) => b - a);
-
-            years.forEach(year => {
-                const yearDataFiltered = data.filter(row => parseInt(row.Ano) === year);
-                const quimicaQuestionsCount = yearDataFiltered.length;
-                const applicationTypes = [...new Set(yearDataFiltered.map(item => item['Tipo de Prova']))].join(', ');
-                
-                // Calcula os temas principais
-                const themeCounts = yearDataFiltered.reduce((acc, item) => {
-                    const theme = item['Assunto/Tema'].split('(')[0].trim();
-                    acc[theme] = (acc[theme] || 0) + 1;
-                    return acc;
-                }, {});
-                const sortedThemes = Object.entries(themeCounts).sort(([, a], [, b]) => b - a);
-                const mainThemesList = sortedThemes.slice(0, 3).map(([theme,]) => theme);
-                
-                // Calcula o foco em competências
-                const competencyCounts = yearDataFiltered.reduce((acc, item) => {
-                    acc[item['Competência Avaliada']] = (acc[item['Competência Avaliada']] || 0) + 1;
-                    return acc;
-                }, {});
-                const sortedCompetencies = Object.entries(competencyCounts).sort(([, a], [, b]) => b - a);
-                const competencyFocusList = sortedCompetencies.slice(0, 2).map(([comp,]) => comp);
-
-                // Calcula as habilidades
-                const habilidadeCounts = yearDataFiltered.reduce((acc, item) => {
-                    const standardizedHab = standardizeHabilidade(item['Habilidade Avaliada']);
-                    acc[standardizedHab] = (acc[standardizedHab] || 0) + 1;
-                    return acc;
-                }, {});
-                const sortedHabilidades = Object.entries(habilidadeCounts).sort(([, a], [, b]) => b - a);
-                const habilidadesList = sortedHabilidades.slice(0, 3).map(([hab,]) => hab);
-
-                // Calcula os dados de temas para o gráfico
-                const themesDataChart = sortedThemes.slice(0, 4).map(([theme, count]) => ({
-                    theme: theme,
-                    percentage: parseFloat(((count / quimicaQuestionsCount) * 100).toFixed(1))
-                }));
-
-
-                tempEnemByYearAnalysisData.push({
-                    year: year,
-                    title: `ENEM ${year}: Análise Detalhada em Química`,
-                    summary: `A prova de Química do ENEM ${year} contou com ${quimicaQuestionsCount} questões, abrangendo as modalidades ${applicationTypes}.`,
-                    quimicaQuestions: quimicaQuestionsCount,
-                    aplicacaoType: applicationTypes,
-                    mainThemes: mainThemesList,
-                    competencyFocus: competencyFocusList,
-                    habilidades: habilidadesList,
-                    themesData: themesDataChart
-                });
-
-                yearDataFiltered.forEach(row => {
-                    tempDetailedYearlyQuestionsData.push({
-                        ano: parseInt(row.Ano),
-                        tipo: row['Tipo de Prova'],
-                        tema: row['Assunto/Tema'],
-                        competencia: row['Competência Avaliada'],
-                        habilidade: standardizeHabilidade(row['Habilidade Avaliada']) // Aplica padronização aqui
-                    });
-
-                    tempPastQuestionsData.push({
-                        ano: String(row.Ano),
-                        tipo_aplicacao: row['Tipo de Prova'],
-                        tema: row['Assunto/Tema'].split('(')[0].trim(),
-                        tema_detalhado: row['Assunto/Tema'],
-                        competencia: row['Competência Avaliada'],
-                        habilidade: standardizeHabilidade(row['Habilidade Avaliada']), // Aplica padronização aqui
-                        questao: `Com base no tema "${row['Assunto/Tema']}", qual seria a abordagem correta para resolver uma questão que envolve o seguinte cenário: [Descreva brevemente um cenário genérico relacionado ao tema]?`,
-                        alternativas: [
-                            'A) Analisar as propriedades e interações dos elementos.',
-                            'B) Aplicar princípios de equilíbrio e cinética.',
-                            'C) Interpretar dados e gráficos para identificar padrões.',
-                            'D) Relacionar o fenômeno com aplicações tecnológicas e ambientais.',
-                            'E) Calcular grandezas químicas a partir de dados fornecidos.'
-                        ],
-                        resposta_correta: `A resposta correta dependeria da aplicação específica do conhecimento sobre "${row['Assunto/Tema']}" no cenário dado.`,
-                        imageUrl: `https://placehold.co/400x200/${Math.floor(Math.random()*16777215).toString(16)}/FFFFFF?text=Questão+ENEM+${row.Ano}`
-                    });
-                });
-            });
-
-            detailedYearlyQuestionsData = tempDetailedYearlyQuestionsData;
-            pastQuestionsData = tempPastQuestionsData;
-            enemByYearAnalysisData = tempEnemByYearAnalysisData;
-        }
-
-        /**
-         * Preenche o seletor de universidade e campus com opções únicas dos dados de vagas de medicina.
-         */
-        function populateUniversityCampusSelector() {
-            const selector = document.getElementById('universityCampusSelector');
-            selector.innerHTML = '<option value="">Selecione uma Universidade e Campus</option>'; // Limpa e adiciona opção padrão
-            const uniqueOptions = new Set(); // Usa um Set para armazenar strings "Universidade - Campus" únicas e evitar duplicações
-
-            medicineVagasData.forEach(item => {
-                const optionText = `${item.university} - ${item.campus}`;
-                uniqueOptions.add(optionText);
-            });
-
-            uniqueOptions.forEach(optionText => {
-                const option = document.createElement('option');
-                option.value = optionText;
-                option.textContent = optionText;
-                selector.appendChild(option);
-            });
-
-            // Adiciona um listener de evento para reagir à mudança de seleção
-            selector.addEventListener('change', (event) => {
-                const selectedValue = event.target.value;
-                displayMedicineVagas(selectedValue);
-            });
-        }
-
-        /**
-         * Exibe as vagas de medicina com base na universidade e campus selecionados.
-         * @param {string} selectedValue - A string formatada "Universidade - Campus" selecionada.
-         */
-        function displayMedicineVagas(selectedValue) {
-            const vagasDisplay = document.getElementById('vagas-display');
-            vagasDisplay.innerHTML = ''; // Limpa o conteúdo anterior
-
-            if (!selectedValue) {
-                // Se nada for selecionado, colapsa o acordeão e retorna
-                toggleAccordionState(vagasDisplay, false); // Colapsa o acordeão
-                return;
-            }
-
-            const [selectedUniversity, selectedCampus] = selectedValue.split(' - ');
-            // Filtra os dados de vagas para encontrar as correspondentes à seleção
-            const filteredVagas = medicineVagasData.filter(item => 
-                item.university === selectedUniversity && item.campus === selectedCampus
-            );
-
-            if (filteredVagas.length > 0) {
-                // Constrói a tabela HTML com as vagas encontradas
-                let tableHtml = `
-                    <h4 class="font-bold text-lg text-[#6A4A3C] mb-2">Vagas para Medicina em ${selectedUniversity} - ${selectedCampus}:</h4>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm text-sm">
-                            <thead>
-                                <tr class="bg-gray-100 border-b">
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Tipo de Concorrência</th>
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Vagas</th>
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Nota de Corte</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                `;
-                filteredVagas.forEach(vaga => {
-                    tableHtml += `
-                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
-                            <td class="py-2 px-4 text-gray-800">${vaga.type}</td>
-                            <td class="py-2 px-4 text-gray-800">${vaga.vagas}</td>
-                            <td class="py-2 px-4 text-gray-800">${vaga.notaCorte.toFixed(2)}</td>
-                        </tr>
-                    `;
-                });
-                tableHtml += `
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-xs text-gray-500 mt-4">As notas de corte são aproximadas e podem variar a cada ano.</p>
-                `;
-                vagasDisplay.innerHTML = tableHtml;
-                toggleAccordionState(vagasDisplay, true); // Expande o acordeão
-            } else {
-                vagasDisplay.innerHTML = '<p class="text-center text-gray-600">Nenhuma vaga encontrada para esta seleção.</p>';
-                toggleAccordionState(vagasDisplay, true); // Expande para mostrar a mensagem
-            }
-        }
-
-        /**
-         * Gera os botões dos anos para a seção de análise anual, ordenados do mais recente para o mais antigo.
-         */
-        function generateYearlyButtons() {
-            const container = document.getElementById('yearly-buttons-container');
-            container.innerHTML = ''; // Limpa botões antigos
-            // Mapeia os anos únicos dos dados e os ordena do mais recente para o mais antigo, filtrando NaN
-            const years = [...new Set(enemByYearAnalysisData.map(item => item.year))].filter(year => !isNaN(year)).sort((a, b) => b - a);
-
-            years.forEach(year => {
-                const button = document.createElement('button');
-                button.textContent = year;
-                button.className = 'py-3 px-5 bg-[#EDC951] text-[#6A4A3C] font-bold rounded-lg shadow-md hover:bg-[#EB6841] hover:text-white transition duration-300 ease-in-out';
-                button.onclick = () => displayYearlyAnalysis(year); // Adiciona o manipulador de clique
-                container.appendChild(button);
-            });
-        }
-
-        /**
-         * Exibe a análise detalhada da prova de Química para o ano selecionado.
-         * Inclui um resumo, contagem de questões, tipos de aplicação, temas principais, foco em competências,
-         * habilidades cobradas, um gráfico de temas e uma tabela detalhada de questões.
-         * @param {number} year - O ano para o qual a análise deve ser exibida.
-         */
-        async function displayYearlyAnalysis(year) {
-            const outputDiv = document.getElementById('yearly-analysis-output');
-            const selectedYearSpan = document.getElementById('selectedYear');
-            const yearSummarySpan = document.getElementById('yearSummary');
-            const yearChemistryQuestionsSpan = document.getElementById('yearChemistryQuestions');
-            const yearApplicationTypeSpan = document.getElementById('yearApplicationType');
-            const yearMainThemesSpan = document.getElementById('yearMainThemes');
-            const yearCompetencyFocusSpan = document.getElementById('yearCompetencyFocus');
-            const yearHabilidadesSpan = document.getElementById('yearHabilidades');
-            const yearlyDetailedQuestionsTableContainer = document.getElementById('yearlyDetailedQuestionsTableContainer');
-
-            // Resetar visibilidade e classes para nova exibição
-            yearlyDetailedQuestionsTableContainer.innerHTML = ''; // Limpar tabela detalhada anterior
-
-            selectedYearSpan.textContent = year; // Atualiza o ano no título
-            
-            toggleAccordionState(outputDiv, true); // Expande o acordeão de saída
-
-            // Filtrar os dados detalhados das questões para o ano selecionado
-            const yearAnalysisData = enemByYearAnalysisData.find(item => item.year === year);
-            const yearDetailedData = detailedYearlyQuestionsData.filter(item => item.ano === year);
-
-
-            if (yearAnalysisData) {
-                // Calcula e exibe o resumo dos dados
-                yearSummarySpan.textContent = yearAnalysisData.summary;
-                yearChemistryQuestionsSpan.textContent = `${yearAnalysisData.quimicaQuestions} questões`;
-                yearApplicationTypeSpan.textContent = yearAnalysisData.aplicacaoType;
-                yearMainThemesSpan.textContent = yearAnalysisData.mainThemes.join(', ');
-                yearCompetencyFocusSpan.textContent = yearAnalysisData.competencyFocus.join(', ');
-                yearHabilidadesSpan.textContent = yearAnalysisData.habilidades.join(', ');
-
-                // Gera e exibe a tabela de questões detalhadas para o ano
-                let detailedTableHtml = `
-                    <h5 class="font-bold text-lg text-[#00A0B0] mb-3">Questões Detalhadas do ENEM ${year}:</h5>
-                    <div class="overflow-x-auto"> <!-- Adicionado para rolagem horizontal em tabelas largas -->
-                        <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm text-sm">
-                            <thead>
-                                <tr class="bg-gray-100 border-b">
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Tipo</th>
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Tema Detalhado</th>
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Competência</th>
-                                    <th class="py-2 px-4 text-left text-gray-600 font-semibold">Habilidade</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                `;
-                yearDetailedData.forEach(q => {
-                    detailedTableHtml += `
-                        <tr class="border-b last:border-b-0 hover:bg-gray-50">
-                            <td class="py-2 px-4 text-gray-800">${q.tipo}</td>
-                            <td class="py-2 px-4 text-gray-800">${q.tema}</td>
-                            <td class="py-2 px-4 text-gray-800">${q.competencia}</td>
-                            <td class="py-2 px-4 text-gray-800">${q.habilidade}</td>
-                        </tr>
-                    `;
-                });
-                detailedTableHtml += `
-                            </tbody>
-                        </table>
-                    </div>
-                `;
-                yearlyDetailedQuestionsTableContainer.innerHTML = detailedTableHtml;
-
-
-                // Destroi a instância anterior do gráfico de temas anuais se existir
-                if (yearlyThemesChartInstance) {
-                    yearlyThemesChartInstance.destroy();
-                }
-
-                // Inicializa o novo gráfico de barras horizontal para temas anuais
-                yearlyThemesChartInstance = new Chart(document.getElementById('yearlyThemesChart'), {
-                    type: 'pie', // Alterado para pie chart para temas anuais
-                    data: {
-                        labels: yearAnalysisData.themesData.map(d => wrapLabel(d.theme, 16)), // Aumentado maxLength para 16
-                        datasets: [{
-                            label: `% de Questões em ${year}`,
-                            data: yearAnalysisData.themesData.map(d => d.percentage),
-                            backgroundColor: energeticPlayfulPalette.slice(0, yearAnalysisData.themesData.length),
-                            borderColor: '#FFFFFF',
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'right', // Legenda à direita
-                                align: 'start', // Alinha ao topo
-                                labels: {
-                                    font: {
-                                        size: 12
-                                    },
-                                    boxWidth: 20,
-                                    padding: 10
-                                }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    title: tooltipTitleCallback
-                                }
-                            }
-                        }
-                    }
-                });
-
-            } else {
-                // Se não houver dados para o ano, exibe mensagem e esconde o gráfico
-                yearSummarySpan.textContent = 'Dados não disponíveis para este ano.';
-                yearChemistryQuestionsSpan.textContent = 'N/A';
-                yearApplicationTypeSpan.textContent = 'N/A';
-                yearMainThemesSpan.textContent = 'N/A';
-                yearCompetencyFocusSpan.textContent = 'N/A';
-                yearHabilidadesSpan.textContent = 'N/A';
-                if (yearlyThemesChartInstance) {
-                    yearlyThemesChartInstance.destroy();
-                    yearlyThemesChartInstance = null;
-                }
-            }
-        }
-
-        /**
-         * Exibe os detalhes de uma questão específica em um dos containers de questão.
-         * @param {Object} question - Objeto contendo os detalhes da questão.
-         * @param {string} prefix - Prefixo para os IDs dos elementos HTML ('yearly' para análise anual, vazio para busca).
-         */
-        function displayQuestionDetails(question, prefix = '') {
-            document.getElementById(`${prefix}QuestionYear`).textContent = question.ano;
-            document.getElementById(`${prefix}QuestionType`).textContent = question.tipo_aplicacao;
-            document.getElementById(`${prefix}QuestionDetailedTopic`).textContent = question.tema_detalhado;
-            document.getElementById(`${prefix}QuestionCompetence`).textContent = question.competencia;
-            document.getElementById(`${prefix}QuestionSkill`).textContent = question.habilidade;
-            document.getElementById(`${prefix}QuestionText`).textContent = question.questao;
-
-            const alternativesList = document.getElementById(`${prefix}AlternativesList`);
-            alternativesList.innerHTML = '';
-            question.alternativas.forEach(alt => {
-                const li = document.createElement('li');
-                li.textContent = alt;
-                alternativesList.appendChild(li);
-            });
-            document.getElementById(`${prefix}CorrectAnswer`).textContent = question.resposta_correta;
-
-            const questionImageContainer = document.getElementById(`${prefix}QuestionImageContainer`);
-            questionImageContainer.innerHTML = '';
-            if (question.imageUrl) {
-                const img = document.createElement('img');
-                img.src = question.imageUrl;
-                img.alt = `Imagem da questão de ${question.tema_detalhado}`;
-                img.className = 'question-image';
-                // Fallback para imagem não carregada
-                img.onerror = function() { this.onerror=null; this.src='https://placehold.co/400x200/CCCCCC/6A4A3C?text=Imagem+Não+Disponível'; this.alt='Imagem da questão não disponível.'; };
-                questionImageContainer.appendChild(img);
-            }
-        }
-
-        // Listener de evento para o botão de busca de questões por tema
-        document.getElementById('generateQuestionBtn').addEventListener('click', () => {
-            const topicInput = document.getElementById('topicInput').value.trim();
-            const loadingIndicator = document.getElementById('loadingIndicator');
-            const questionOutput = document.getElementById('questionOutput');
-            const noQuestionFound = document.getElementById('noQuestionFound');
-
-            // Esconde saídas anteriores
-            toggleAccordionState(questionOutput, false); // Colapsa o acordeão
-            noQuestionFound.classList.add('hidden');
-
-            if (topicInput) {
-                loadingIndicator.classList.remove('hidden'); // Mostra o indicador de carregamento
-
-                // Simula um atraso de chamada de API para buscar a questão
-                setTimeout(() => {
-                    // Tenta encontrar uma questão cujo tema ou tema_detalhado inclua o texto digitado
-                    const foundQuestion = pastQuestionsData.find(q =>
-                        q.tema.toLowerCase().includes(topicInput.toLowerCase()) ||
-                        q.tema_detalhado.toLowerCase().includes(topicInput.toLowerCase())
-                    );
-
-                    loadingIndicator.classList.add('hidden'); // Esconde o indicador de carregamento
-
-                    if (foundQuestion) {
-                        displayQuestionDetails(foundQuestion); // Exibe os detalhes da questão
-                        toggleAccordionState(questionOutput, true); // Expande o acordeão
-                    } else {
-                        noQuestionFound.classList.remove('hidden'); // Mostra mensagem de "não encontrado"
-                    }
-                }, 1000); // Atraso de 1 segundo
-            }
-        });
-
-        /**
-         * Gera a seção de download de exames completos, com acordeões para cada ano.
-         */
-        function generateFullExamsDownloadSection() {
-            const container = document.getElementById('full-exams-container');
-            container.innerHTML = ''; // Limpa o conteúdo existente
-
-            fullExamsData.forEach(examYear => {
-                const yearDiv = document.createElement('div');
-                yearDiv.className = 'p-4 bg-gray-50 rounded-lg shadow-sm border border-gray-200';
-
-                const toggleButton = document.createElement('div');
-                toggleButton.className = 'toggle-button';
-                toggleButton.setAttribute('data-target', `exams-${examYear.ano}-content`);
-                toggleButton.setAttribute('role', 'button');
-                toggleButton.setAttribute('aria-expanded', 'false');
-                toggleButton.setAttribute('aria-controls', `exams-${examYear.ano}-content`);
-                
-                const title = document.createElement('h4');
-                title.className = 'font-bold text-lg text-[#6A4A3C]';
-                title.textContent = `Provas do ENEM ${examYear.ano}`;
-                
-                const icon = document.createElement('span');
-                icon.className = 'toggle-icon text-2xl text-[#00A0B0]';
-                icon.innerHTML = '▶'; // Seta para a direita
-
-                toggleButton.appendChild(title);
-                toggleButton.appendChild(icon);
-                yearDiv.appendChild(toggleButton);
-
-                const contentDiv = document.createElement('div');
-                contentDiv.id = `exams-${examYear.ano}-content`;
-                contentDiv.className = 'accordion-content hidden mt-2 overflow-x-auto'; // Adicionado overflow-x-auto aqui
-                
-                const ul = document.createElement('ul');
-                ul.className = 'list-disc list-inside space-y-2 text-gray-700 pl-4';
-
-                examYear.downloads.forEach(download => {
-                    const li = document.createElement('li');
-                    const link = document.createElement('a');
-                    link.href = download.url;
-                    link.target = '_blank';
-                    link.className = 'text-[#00A0B0] hover:underline';
-                    link.textContent = download.tipo;
-                    li.appendChild(link);
-                    ul.appendChild(li);
-                });
-                contentDiv.appendChild(ul);
-                yearDiv.appendChild(contentDiv);
-                container.appendChild(yearDiv);
-            });
-
-             // Anexa a lógica do acordeão aos botões recém-criados
-             attachAccordionLogic();
-        }
-
-        /**
-         * Anexa a lógica de alternância do acordeão a todos os botões com a classe 'toggle-button'.
-         * Remove listeners antigos para evitar duplicação antes de adicionar novos.
-         */
-        function attachAccordionLogic() {
-            document.querySelectorAll('.toggle-button').forEach(button => {
-                // Remove quaisquer listeners de clique anteriores para evitar múltiplas execuções
-                button.removeEventListener('click', toggleAccordion);
-                // Adiciona o novo listener de clique
-                button.addEventListener('click', toggleAccordion);
-            });
-        }
-
-        /**
-         * Função para controlar o estado de expansão/colapso de um acordeão.
-         * @param {HTMLElement} targetContent - O elemento de conteúdo do acordeão.
-         * @param {boolean} expand - True para expandir, false para colapsar.
-         */
-        function toggleAccordionState(targetContent, expand) {
-            const button = document.querySelector(`[data-target="${targetContent.id}"]`);
-            const toggleIcon = button ? button.querySelector('.toggle-icon') : null;
-
-            if (expand) {
-                targetContent.classList.remove('hidden'); // Torna visível primeiro
-                targetContent.style.maxHeight = '0'; // Garante que comece do 0 para a animação
-                requestAnimationFrame(() => {
-                    targetContent.style.maxHeight = targetContent.scrollHeight + 'px'; // Anima para a altura total
-                    targetContent.classList.add('active');
-                    if (toggleIcon) toggleIcon.classList.add('active');
-                    if (button) button.setAttribute('aria-expanded', 'true');
-                });
-                targetContent.ontransitionend = () => {
-                    if (targetContent.classList.contains('active')) {
-                        targetContent.style.maxHeight = 'fit-content'; // Remove maxHeight fixo após a transição
-                    }
-                    targetContent.ontransitionend = null;
-                };
-            } else {
-                targetContent.style.maxHeight = targetContent.scrollHeight + 'px'; // Define para a altura atual para animar a partir dela
-                requestAnimationFrame(() => {
-                    targetContent.style.maxHeight = '0'; // Anima para 0
-                    targetContent.classList.remove('active');
-                    if (toggleIcon) toggleIcon.classList.remove('active');
-                    if (button) button.setAttribute('aria-expanded', 'false');
-                });
-                targetContent.ontransitionend = () => {
-                    if (targetContent.style.maxHeight === '0px') {
-                        targetContent.classList.add('hidden'); // Esconde completamente após a transição
-                    }
-                    targetContent.ontransitionend = null;
-                };
-            }
-        }
-
-        /**
-         * Função de alternância para o comportamento do acordeão (chamada pelo clique do botão).
-         * @param {Event} event - O objeto de evento do clique.
-         */
-        function toggleAccordion(event) {
-            const button = event.currentTarget;
-            const targetId = button.dataset.target;
-            const targetContent = document.getElementById(targetId);
-            const isExpanded = button.getAttribute('aria-expanded') === 'true';
-
-            toggleAccordionState(targetContent, !isExpanded);
-        }
-
-
-        /**
-         * Inicia o relógio de contagem regressiva para o ENEM 2025.
-         * Atualiza os elementos de dias, horas, minutos e segundos a cada segundo.
-         */
-        function startCountdown() {
-            // Defina a data do ENEM 2025 (Exemplo: 9 de Novembro de 2025 às 13:00 BRT)
-            // As datas das provas são 9 e 16 de novembro. O contador irá até o primeiro dia.
-            const enemDate = new Date('2025-11-09T13:00:00-03:00').getTime();
-
-            const updateCountdown = setInterval(() => {
-                const now = new Date().getTime(); // Tempo atual
-                const distance = enemDate - now; // Distância até a data do ENEM
-
-                // Cálculos para dias, horas, minutos e segundos
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                // Atualiza o texto dos elementos HTML, adicionando zero à esquerda se for um único dígito
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-
-                // Se a contagem regressiva terminou, exibe uma mensagem e para o intervalo
-                if (distance < 0) {
-                    clearInterval(updateCountdown);
-                    document.getElementById('countdown').innerHTML = '<span class="text-3xl font-bold">O ENEM 2025 já começou! Boa prova!</span>';
-                }
-            }, 1000); // Atualiza a cada segundo
-        }
-
-        /**
-         * Preenche a tabela de datas importantes do ENEM.
-         */
-        function populateImportantDates() {
-            const dates = [
-                { event: "Inscrições ENEM", date: "Maio/Junho 2025" },
-                { event: "Pagamento da Taxa de Inscrição", date: "Junho 2025" },
-                { event: "Solicitação de Isenção", date: "Abril/Maio 2025" },
-                { event: "1º Dia de Provas", date: "09 de Novembro de 2025" },
-                { event: "2º Dia de Provas", date: "16 de Novembro de 2025" },
-                { event: "Divulgação do Gabarito Oficial", date: "Novembro 2025" },
-                { event: "Divulgação dos Resultados", date: "Janeiro 2026" },
-                { event: "Inscrições SISU", date: "Fevereiro 2026" },
-                { event: "Inscrições PROUNI", date: "Fevereiro 2026" },
-                { event: "Inscrições FIES", date: "Março 2026" },
-            ];
-
-            const tableBody = document.getElementById('important-dates-table-body');
-            tableBody.innerHTML = ''; // Limpa o conteúdo anterior
-
-            // Adiciona cada item de data à tabela
-            dates.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = 'border-b last:border-b-0 hover:bg-gray-50';
-                tr.innerHTML = `
-                    <td class="py-2 px-4 text-gray-800">${item.event}</td>
-                    <td class="py-2 px-4 text-gray-800">${item.date}</td>
-                `;
-                tableBody.appendChild(tr);
-            });
-        }
-
-
-        // Inicializar todas as funções quando o DOM estiver completamente carregado
-        document.addEventListener('DOMContentLoaded', async () => {
-            startCountdown(); // Inicia a contagem regressiva
-            populateImportantDates(); // Preenche as datas importantes
-
-            // Carregar e preparar os dados do ENEM do CSV
-            initialEnemData = parseCsv(rawCsvContent); // Parse the CSV content
-            const processedData = processEnemRawData(initialEnemData);
-            prepareEnemData(processedData);
-
-            populateUniversityCampusSelector(); // Preenche o seletor de vagas de medicina
-            generateYearlyButtons(); // Gera os botões de ano para a análise anual
-            generateFullExamsDownloadSection(); // Gera a seção de download de exames completos
-            attachAccordionLogic(); // Anexa a lógica do acordeão a todos os botões de alternância
-        });
-    </script>
+<body>
+
+<style>
+.topo{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--linha)}
+.topo .w{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.topo img{height:50px;width:auto;display:block}
+.topo nav{display:flex;gap:clamp(2px,2vw,18px)}
+.topo nav a{text-decoration:none;font-weight:600;font-size:16px;color:var(--navy);padding:10px 8px}
+.topo nav a:hover{color:var(--coral-txt)}
+@media(max-width:480px){.topo nav a{font-size:15px;padding:10px 6px}}
+.hero{background:var(--navy);color:#fff;padding-block:clamp(40px,7vw,84px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,6vw,76px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:800}
+.hero .sub{margin-top:16px;font-size:18px;color:#D5E1E6;max-width:46ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.bt{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:#fff;color:var(--navy);border:2px solid #fff}
+.bt.v{background:none;color:#fff;border-color:#7E9DAA}.bt:hover{background:var(--rosa);border-color:var(--rosa);color:var(--navy)}
+.rank h2{color:#fff;font-size:22px;font-weight:600;margin-bottom:14px}
+.rank button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;background:none;border:0;color:#fff;text-align:left;padding:8px 0;cursor:pointer;font-weight:600}
+.rank b{font:700 22px/1 "League Spartan",sans-serif}
+.rank i{grid-column:1/-1;height:12px;border-radius:3px;background:#1D5267;overflow:hidden}
+.rank i::after{content:"";display:block;height:100%;width:var(--p);background:var(--coral)}
+.rank button:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="topo"><div class="w">
+  <a href="#inicio" aria-label="Início"><img src="assets/images/logo.png" alt="Professor Mamá" width="68" height="50"></a>
+  <nav aria-label="Principal"><a href="#assuntos">Assuntos</a><a href="#questoes">Questões</a><a href="#provas">Provas</a><a href="#sobre">Sobre</a></nav>
+</div></header>
+
+<main>
+<div class="hero" id="inicio"><div class="w">
+  <div>
+    <h1>O que realmente cai de Química no ENEM</h1>
+    <p class="sub"><span id="total">486</span> questões reais de <span id="nprovas">35</span> provas, de 2009 a 2026, das duas aplicações, separadas por assunto e com gabarito.</p>
+    <div class="acoes"><a class="bt" href="#assuntos">Ver assuntos por ano</a><a class="bt v" href="#questoes">Buscar questões</a></div>
+  </div>
+  <div class="rank"><h2>Os assuntos que mais caíram</h2><div id="rank"></div></div>
+</div></div>
+
+<style>
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.abas button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;cursor:pointer}
+.abas button[aria-pressed=true]{background:var(--navy);color:#fff}
+.rola{overflow-x:auto;margin-top:18px;padding-bottom:8px}
+.mapa{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;min-width:930px}
+.mapa th{font-weight:600;font-size:15px;text-align:left;line-height:1.2;color:var(--tinta)}
+.mapa tr>:first-child{position:sticky;left:0;background:var(--creme);z-index:1}
+.mapa thead th{text-align:center;color:var(--suave);padding-bottom:6px}.mapa thead th:first-child{width:196px;text-align:left}.mapa thead th:nth-child(2){width:52px}
+.mapa .area th{font:700 19px/1 "League Spartan",sans-serif;color:var(--navy);padding:20px 0 6px;white-space:nowrap}
+.mapa td{padding:0;height:38px}
+.mapa td button,.mapa td span{display:grid;place-items:center;width:100%;height:38px;border:0;border-radius:5px;font-weight:700;background:#F1E8DA;color:transparent}
+.mapa td button{cursor:pointer}.mapa .n1{background:var(--rosa);color:var(--navy)}.mapa .n2{background:#F49A97;color:#38110F}.mapa .n3{background:var(--coral-txt);color:#fff}.mapa .n4{background:var(--navy);color:#fff}
+.mapa td button:hover{box-shadow:0 0 0 2px var(--navy)}
+.mapa td.tt{text-align:center;font:700 19px/1 "League Spartan",sans-serif;color:var(--navy)}
+@media(max-width:600px){.mapa{min-width:860px}.mapa th{font-size:14px}.mapa thead th:first-child{width:118px}.mapa thead th:nth-child(2){width:44px}}
+</style>
+<section id="assuntos"><div class="w">
+  <h2>Assuntos por ano</h2>
+  <p class="intro">O número é a quantidade de questões daquele assunto na prova. Toque em um quadrado para ver quais foram.</p>
+  <div class="abas" id="abas" role="group" aria-label="Aplicação"><button aria-pressed="true" data-ap="">Todas</button><button aria-pressed="false" data-ap="1">1ª aplicação</button><button aria-pressed="false" data-ap="2">2ª aplicação e PPL</button></div>
+  <div class="rola" tabindex="0" role="region" aria-label="Tabela de assuntos por ano"><table class="mapa" id="mapa"></table></div>
+  <p class="nota">Em 2025, a 1ª aplicação soma a prova nacional e a de Belém, que teve questões diferentes.</p>
+</div></section>
+
+<style>
+#questoes{background:var(--papel);border-block:1px solid var(--linha)}
+.filtros{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.9fr);gap:12px;margin-top:26px}
+.filtros label{font-weight:600;font-size:15px;display:grid;gap:5px}
+.filtros input,.filtros select{width:100%;height:48px;border:1.5px solid #A9B5B9;border-radius:8px;background:#fff;padding:0 12px;font-size:16px}
+@media(max-width:700px){.filtros{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.filtros label:nth-child(-n+2){grid-column:1/-1}}
+.conta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:18px;font-weight:600;min-height:44px}
+.limpar,.mais{background:none;border:0;font-weight:700;color:var(--coral-txt);cursor:pointer;min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--linha)}
+.num{font:700 24px/1 "League Spartan",sans-serif;color:var(--navy)}.num small{display:block;font:500 15px/1.4 Figtree,sans-serif;color:var(--suave)}
+.lista h3{font:700 18px/1.3 Figtree,sans-serif;letter-spacing:0}.lista p{color:var(--suave);font-size:16px}.lista p b{color:var(--navy);font-weight:600}
+.lado{display:flex;align-items:center;gap:16px}
+.gab{min-width:124px;height:44px;border-radius:8px;border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;cursor:pointer}
+.gab[aria-expanded=true]{background:var(--navy);color:#fff}
+.lado a{font-weight:600;padding:10px 0;text-underline-offset:4px}
+@media(max-width:700px){.lista li{grid-template-columns:78px minmax(0,1fr);gap:8px 12px;align-items:start}.lado{grid-column:2}}
+.nota{margin-top:20px;font-size:15px;color:var(--suave);max-width:70ch}
+</style>
+<section id="questoes"><div class="w">
+  <h2>Buscar questões</h2>
+  <p class="intro">Leia a questão na prova oficial, resolva e só depois confira o gabarito.</p>
+  <div class="filtros">
+    <label>Palavra-chave<input id="busca" type="search" placeholder="Ex.: pilha, etanol, titulação" autocomplete="off"></label>
+    <label>Assunto<select id="fassunto"><option value="">Todos</option></select></label>
+    <label>Ano<select id="fano"><option value="">Todos</option></select></label>
+    <label>Aplicação<select id="fap"><option value="">Todas</option><option value="1">1ª aplicação</option><option value="2">2ª aplicação</option></select></label>
+  </div>
+  <div class="conta"><span id="conta" aria-live="polite"></span><button class="limpar" id="limpar" hidden>Limpar filtros</button></div>
+  <ul class="lista" id="lista"></ul>
+  <button class="mais" id="mais" hidden>Mostrar todas</button>
+  <p class="nota">O número da questão vale para o caderno da cor indicada no link. "Fronteira" indica questão que também pode ser lida como Física ou Biologia.</p>
+</div></section>
+
+<style>
+.provas{width:100%;border-collapse:collapse;margin-top:26px}
+.provas th{text-align:left;font-size:15px;color:var(--suave);font-weight:600;padding:8px 10px 8px 0}
+.provas td{border-top:1px solid var(--linha);padding:4px 10px 4px 0;vertical-align:middle}
+.provas td:first-child{font:700 23px/1 "League Spartan",sans-serif;color:var(--navy)}
+.provas td a{display:inline-block;padding:10px 16px 10px 0;font-weight:600;text-underline-offset:4px}.provas a:hover{color:var(--coral-txt)}
+@media(max-width:600px){.provas .dia{display:none}.provas td a{padding-right:8px;font-size:14px}.provas td,.provas th{padding-right:4px}.provas td:first-child{font-size:20px}.provas th{font-size:14px}.provas th:first-child{width:52px}}
+</style>
+<section id="provas"><div class="w">
+  <h2>Provas oficiais</h2>
+  <p class="intro">Os arquivos abrem direto do site do Inep, sempre no dia que tem Ciências da Natureza: 1º dia até 2016 e 2º dia desde 2017.</p>
+  <table class="provas"><thead><tr><th>Ano</th><th class="dia">Dia</th><th>1ª aplicação</th><th>2ª aplicação e PPL</th></tr></thead><tbody id="tprovas"></tbody></table>
+  <p class="nota"><a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">Ver todos os cadernos no site do Inep</a></p>
+</div></section>
+
+<style>
+#sobre{background:var(--rosa);padding-bottom:0}
+#sobre .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,5vw,70px);align-items:center}
+#sobre .txt{padding-bottom:clamp(44px,7vw,84px)}
+#sobre p{margin-top:14px;max-width:56ch}
+#sobre img{display:block;align-self:end;width:100%;max-width:380px;height:auto;margin-inline:auto}
+.redes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.redes .bt{background:var(--navy);border-color:var(--navy);color:#fff}.redes .bt:hover{background:var(--fundo)}
+@media(max-width:700px){#sobre .w{grid-template-columns:minmax(0,1fr)}#sobre .txt{padding-bottom:0}#sobre img{max-width:290px}}
+footer{background:var(--fundo);color:#C9D8DE;padding:24px 0;font-size:15px}
+</style>
+<section id="sobre"><div class="w">
+  <div class="txt">
+    <h2>Professor Mamá</h2>
+    <p>Matheus Braga é licenciado em Química pela Universidade de Brasília (UnB) e dá aula há mais de 10 anos na capital federal.</p>
+    <p>Apaixonado pela sala de aula, usa as redes sociais para deixar a Química mais acessível e próxima do dia a dia dos alunos.</p>
+    <div class="redes"><a class="bt" href="https://www.instagram.com/eusouomama/" target="_blank" rel="noopener">Instagram @eusouomama</a><a class="bt" href="https://www.youtube.com/@eusouomama" target="_blank" rel="noopener">YouTube Química do Mamá</a></div>
+  </div>
+  <!-- FOTO: para trocar, substitua o arquivo assets/images/mama.png (PNG sem fundo) -->
+  <img src="assets/images/mama.png" alt="Professor Mamá de braços cruzados, com a camiseta da marca" width="596" height="1000">
+</div></section>
+</main>
+<footer><div class="w">Provas: Inep. Classificação por assunto: Professor Mamá.</div></footer>
+
+<script src="dados.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/* cada questão vira um objeto: p = código da prova, y = ano, ap = "1" ou "2" */
+const Q = Object.entries(QUESTOES).flatMap(([p, l]) => l.map(q => ({ p, y: PROVAS[p][0], ap: PROVAS[p][1][0], n: q[0], t: q[1], c: q[2], o: q[3], g: q[4], f: q[5] })))
+  .sort((a, b) => b.y - a.y || a.ap.localeCompare(b.ap) || a.p.localeCompare(b.p) || a.n - b.n);
+const nomes = Object.keys(ASSUNTOS), anos = [...new Set(Q.map(q => q.y))].sort((a, b) => b - a);
+const conta = (t, y, ap) => Q.filter(q => q.t === t && (!y || q.y === y) && (!ap || q.ap === ap)).length;
+let tudo = false, aba = "";
+
+$("total").textContent = Q.length;
+$("nprovas").textContent = Object.keys(PROVAS).length;
+
+/* ranking do topo */
+const ord = nomes.map(n => [n, conta(n)]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+$("rank").innerHTML = ord.map(([n, q]) => `<button data-t="${n}"><span>${n}</span><b>${q}</b><i style="--p:${q / ord[0][1] * 100}%"></i></button>`).join("");
+
+/* mapa assunto x ano */
+function mapa() {
+  $("mapa").innerHTML = `<thead><tr><th>Assunto</th><th scope="col">Total</th>${anos.map(a => `<th scope="col">${a}</th>`).join("")}</tr></thead>` +
+    [...new Set(Object.values(ASSUNTOS))].map(ar => `<tbody><tr class="area"><th>${ar}</th></tr>` +
+      nomes.filter(n => ASSUNTOS[n] === ar).sort((a, b) => conta(b, 0, aba) - conta(a, 0, aba)).map(n => `<tr><th scope="row">${n}</th><td class="tt">${conta(n, 0, aba)}</td>${anos.map(a => {
+        const q = conta(n, a, aba);
+        return `<td>${q ? `<button class="n${q > 4 ? 4 : q > 2 ? 3 : q}" data-t="${n}" data-a="${a}" data-p="${aba}" aria-label="${n}, ${a}: ${q}">${q}</button>` : "<span></span>"}</td>`;
+      }).join("")}</tr>`).join("") + "</tbody>").join("");
+}
+mapa();
+$("abas").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  aba = b.dataset.ap; for (const x of $("abas").children) x.setAttribute("aria-pressed", x === b); mapa();
+};
+
+/* busca */
+$("fassunto").innerHTML += [...nomes].sort((a, b) => a.localeCompare(b, "pt")).map(n => `<option>${n}</option>`).join("");
+$("fano").innerHTML += anos.map(a => `<option>${a}</option>`).join("");
+const rotulo = q => q.p.endsWith("B") ? "Belém" : q.ap === "2" ? "2ª aplicação" : "";
+const linha = q => `<li><div class="num">${q.n}<small>${q.y}${rotulo(q) ? "<br>" + rotulo(q) : ""}</small></div><div><h3>${q.c}</h3><p><b>${q.t}.</b> ${q.o}${q.f ? " (fronteira)" : ""}</p></div><div class="lado"><button class="gab" aria-expanded="false" data-g="${q.g}">Ver gabarito</button><a href="${PROVAS[q.p][4]}" target="_blank" rel="noopener">Prova (${PROVAS[q.p][3]})</a></div></li>`;
+function lista() {
+  const t = $("fassunto").value, a = $("fano").value, p = $("fap").value, b = semAcento($("busca").value.trim());
+  const r = Q.filter(q => (!t || q.t === t) && (!a || q.y == a) && (!p || q.ap === p) && (!b || semAcento(q.t + " " + q.c + " " + q.o).includes(b)));
+  const ver = tudo ? r : r.slice(0, 10);
+  $("lista").innerHTML = ver.map(linha).join("");
+  $("conta").textContent = r.length ? `${r.length} ${r.length > 1 ? "questões" : "questão"}` : "Nenhuma questão com esses filtros. Tente outra palavra ou limpe os filtros.";
+  $("limpar").hidden = !(t || a || b || p);
+  $("mais").hidden = ver.length === r.length;
+  $("mais").textContent = `Mostrar todas as ${r.length}`;
+}
+for (const id of ["busca", "fassunto", "fano", "fap"]) $(id).addEventListener("input", () => { tudo = false; lista(); });
+$("limpar").onclick = () => { $("busca").value = $("fassunto").value = $("fano").value = $("fap").value = ""; tudo = false; lista(); };
+$("mais").onclick = () => { tudo = true; lista(); };
+$("lista").addEventListener("click", e => {
+  const g = e.target.closest(".gab"); if (!g) return;
+  const abre = g.getAttribute("aria-expanded") === "false";
+  g.setAttribute("aria-expanded", abre); g.textContent = abre ? "Letra " + g.dataset.g : "Ver gabarito";
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-t]"); if (!c) return;
+  $("busca").value = ""; $("fassunto").value = c.dataset.t; $("fano").value = c.dataset.a || ""; $("fap").value = c.dataset.p || ""; tudo = false; lista();
+  $("questoes").scrollIntoView();
+});
+lista();
+addEventListener("claude:export", e => e.detail.setRows("#lista", Q.map(q => ({ Ano: q.y, Aplicação: PROVAS[q.p][1], Caderno: PROVAS[q.p][3], Questão: q.n, Assunto: q.t, Contexto: q.c, Cobrou: q.o, Gabarito: q.g }))));
+
+/* provas */
+const par = p => !p ? "" : `<a href="${p[4]}" target="_blank" rel="noopener">Prova</a>` + (p[5] ? `<a href="${p[5]}" target="_blank" rel="noopener">Gabarito</a>` : "");
+$("tprovas").innerHTML = anos.map(a => `<tr><td>${a}</td><td class="dia">${PROVAS[a][2]}</td><td>${par(PROVAS[a])}${PROVAS[a + "-B"] ? `<br><small>Belém:</small> ${par(PROVAS[a + "-B"])}` : ""}</td><td>${par(PROVAS[a + "-2"])}</td></tr>`).join("");
+}
+</script>
 </body>
 </html>
