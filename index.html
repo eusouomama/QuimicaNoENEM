@@ -198,14 +198,26 @@ $("abas").onclick = e => {
   aba = b.dataset.ap; for (const x of $("abas").children) x.setAttribute("aria-pressed", x === b); mapa();
 };
 
-/* busca */
+/* busca: singular e plural dão o mesmo resultado (pilha/pilhas, reação/reações, sal/sais) */
+const formas = w => {
+  const f = [w], poe = (fim, troca) => w.endsWith(fim) && f.push(w.slice(0, -fim.length) + troca + "\\b");
+  if (w.length > 4 && w.endsWith("oes")) poe("oes", "ao");
+  else if (w.length > 3 && w.endsWith("ais")) poe("ais", "al");
+  else if (w.length > 4 && w.endsWith("eis")) poe("eis", "el");
+  else if (w.length > 3 && w.endsWith("ns")) poe("ns", "m"), poe("ns", "n");
+  else if (w.length > 4 && /[rzs]es$/.test(w)) poe("es", ""), poe("s", "");
+  else if (w.length > 4 && w.endsWith("s") && !w.endsWith("ss")) poe("s", "");
+  else { poe("ao", "oes"); poe("al", "ais"); poe("el", "eis"); poe("em", "ens"); }
+  return "(?:" + f.join("|") + ")";
+};
+const padrao = t => new RegExp(t.split(/\s+/).map(w => formas(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("\\s+"));
 $("fassunto").innerHTML += [...nomes].sort((a, b) => a.localeCompare(b, "pt")).map(n => `<option>${n}</option>`).join("");
 $("fano").innerHTML += anos.map(a => `<option>${a}</option>`).join("");
 const rotulo = q => q.p.endsWith("B") ? "Belém" : q.ap === "2" ? "2ª aplicação" : "";
 const linha = q => `<li><div class="num">${q.n}<small>${q.y}${rotulo(q) ? "<br>" + rotulo(q) : ""}</small></div><div><h3>${q.c}</h3><p><b>${q.t}.</b> ${q.o}${q.f ? " (fronteira)" : ""}</p></div><div class="lado"><button class="gab" aria-expanded="false" data-g="${q.g}">Ver gabarito</button><a href="${PROVAS[q.p][4]}" target="_blank" rel="noopener">Prova (${PROVAS[q.p][3]})</a></div></li>`;
 function lista() {
-  const t = $("fassunto").value, a = $("fano").value, p = $("fap").value, b = semAcento($("busca").value.trim());
-  const r = Q.filter(q => (!t || q.t === t) && (!a || q.y == a) && (!p || q.ap === p) && (!b || semAcento(q.t + " " + q.c + " " + q.o).includes(b)));
+  const t = $("fassunto").value, a = $("fano").value, p = $("fap").value, b = semAcento($("busca").value.trim()), re = b && padrao(b);
+  const r = Q.filter(q => (!t || q.t === t) && (!a || q.y == a) && (!p || q.ap === p) && (!b || re.test(semAcento(q.t + " " + q.c + " " + q.o))));
   const ver = tudo ? r : r.slice(0, 10);
   $("lista").innerHTML = ver.map(linha).join("");
   $("conta").textContent = r.length ? `${r.length} ${r.length > 1 ? "questões" : "questão"}` : "Nenhuma questão com esses filtros. Tente outra palavra ou limpe os filtros.";
