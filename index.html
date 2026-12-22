@@ -68,6 +68,44 @@ button,input,select{font:inherit;color:inherit}
 </div></div>
 
 <style>
+.sisu{background:var(--papel);border-bottom:1px solid var(--linha);padding-block:clamp(34px,5vw,54px)}
+.sisu ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(14px,2.4vw,28px)}
+.sisu li{border-top:5px solid var(--navy);padding-top:14px}
+.sisu .dia{display:block;font:700 26px/1.05 "League Spartan",sans-serif;color:var(--navy)}
+.sisu li strong{display:block;margin-top:6px}
+.sisu li small{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--suave)}
+.sisu li.foi{border-color:var(--linha)}.sisu li.foi .dia,.sisu li.foi strong{color:var(--suave)}
+.sisu li.vez{border-color:var(--coral)}
+.sisu .st{display:block;min-height:22px;font-size:15px;font-weight:700;color:var(--coral-txt)}
+.sisu .nota{margin-top:22px;font-size:15px;color:var(--suave)}.sisu .nota a{color:var(--navy);font-weight:600}
+@media(max-width:800px){.sisu ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.sisu .dia{font-size:23px}}
+</style>
+<section class="sisu" id="sisu"><div class="w">
+  <h2>Datas do Sisu 2027</h2>
+  <ol>
+    <li data-i="2027-01-18" data-f="2027-01-18"><span class="st"></span><span class="dia">18 de janeiro</span><strong>Resultado do ENEM 2026</strong><small>Na Página do Participante</small></li>
+    <li data-i="2027-01-19" data-f="2027-01-23"><span class="st"></span><span class="dia">19 a 23 de janeiro</span><strong>Inscrições no Sisu</strong><small>Até 23h59 do dia 23, horário de Brasília</small></li>
+    <li data-i="2027-01-29" data-f="2027-01-29"><span class="st"></span><span class="dia">29 de janeiro</span><strong>Resultado da chamada regular</strong><small>A matrícula segue o edital de cada instituição</small></li>
+    <li data-i="2027-01-29" data-f="2027-02-02"><span class="st"></span><span class="dia">29 de janeiro a 2 de fevereiro</span><strong>Lista de espera</strong><small>Manifestação de interesse até 23h59 do dia 2</small></li>
+  </ol>
+  <p class="nota">Inscrição gratuita, só pelo <a href="https://acessounico.mec.gov.br/sisu" target="_blank" rel="noopener">site oficial do Sisu</a>. Fonte: <a href="https://www.gov.br/mec/pt-br/assuntos/noticias/2026/dezembro/sisu-2027-inscricoes-serao-abertas-de-19-a-23-de-janeiro" target="_blank" rel="noopener">MEC</a>, consultado em 22/12/2026. Confira sempre no site oficial, porque as datas podem mudar.</p>
+</div></section>
+<script>
+/* Sisu: marca a etapa atual ou a próxima; a seção some sozinha depois do último prazo */
+(() => {
+  const h = new Intl.DateTimeFormat("en-CA", {timeZone: "America/Sao_Paulo"}).format(new Date());
+  const s = document.getElementById("sisu"), l = [...s.querySelectorAll("li")];
+  if (l.every(e => e.dataset.f < h)) { s.remove(); return; }
+  const agora = l.filter(e => e.dataset.i <= h && h <= e.dataset.f);
+  l.forEach(e => { if (e.dataset.f < h) { e.classList.add("foi"); e.querySelector(".st").textContent = "Encerrado"; } });
+  const marca = (e, t) => { e.classList.add("vez"); e.querySelector(".st").textContent = t; };
+  if (agora.length) agora.forEach(e => marca(e, e.dataset.i === e.dataset.f ? "Hoje" : "Aberto agora"));
+  else { const p = l.find(e => e.dataset.i > h); if (p) marca(p, "Próxima data"); }
+})();
+</script>
+
+<style>
 .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .abas button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;cursor:pointer}
 .abas button[aria-pressed=true]{background:var(--navy);color:#fff}
